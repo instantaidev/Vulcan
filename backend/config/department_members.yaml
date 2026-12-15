@@ -1,0 +1,21 @@
+# Department members (the client's list of 12 Nov 2026). Loaded into BigQuery by
+#   python -m app.directory.cli push
+# After that, BigQuery table {BQ_APP_DATASET}.department_member is the source of truth: add a row there (or a line
+# here and re-run push) and the app creates the login within 5 minutes. Emails are stored lower-case.
+#
+# Open questions for the client:
+#   1. BHT's email was blank in the sheet. The merged cell suggests Gaurav Thakur (same as TRD): assumed here.
+#   2. PNB and UNC share unc@radiantdrilling.com (a non-viecl domain). Is that Gaurav Rana's login?
+#   3. IGS uses gdplanning@viecl.com. Is IGS the "Gears" department?
+#   4. MPD and FDR have no SAP MRP controller code yet (their pages show an empty state until mapped).
+members:
+  - {email: mitulrana@viecl.com,         name: Mitul Rana,      department: MMP, role: planner, active: true}
+  - {email: rajnikantpatel@viecl.com,    name: Rajnikant Patel, department: MPD, role: planner, active: true}
+  - {email: gdplanning@viecl.com,        name: Tanaji,          department: IGS, role: planner, active: true}
+  - {email: gmfabrication@viecl.com,     name: Devang,          department: FAB, role: planner, active: true}
+  - {email: foundry@viecl.com,           name: Sandeep,         department: FDR, role: planner, active: true}
+  - {email: gauravthakur@viecl.com,      name: Gaurav Thakur,   department: TRD, role: planner, active: true}
+  - {email: gauravthakur@viecl.com,      name: Gaurav Thakur,   department: BHT, role: planner, active: true}
+  - {email: unc@radiantdrilling.com,     name: Gaurav Rana,     department: PNB, role: planner, active: true}
+  - {email: unc@radiantdrilling.com,     name: Gaurav Rana,     department: UNC, role: planner, active: true}
+  - {email: siddharth@viecl.com,         name: Siddharth,       department: DAC, role: planner, active: true}

@@ -1,0 +1,36 @@
+# SAP-sandbox demo roles (FUN-002, 10 Dec 2026): Sales Manager, Finance Controller and Production Manager read the SAP
+# S/4HANA sandbox (or simulated) orders, billing and production orders, not the BigQuery warehouse, so they are NOT part of
+# the production role list (config/personas.yaml) and are never imported into BigQuery. The in-memory store used by the
+# automated tests and the laptop demo (APP_STORE=sqlite) seeds them together with the production roles.
+personas:
+  - id: sales-manager
+    role: Sales Manager
+    demo_name: Maya Chen
+    description: "Sales orders across all sales organizations: pipeline, top customers, order status."
+    audience: management
+    views: [sales-overview, orders, customers]
+    query_tool: query_orders
+    default_scope: {}
+    scope_label: All data
+    assistant_text: "You help {name}, a Sales Manager, who oversees sales orders for all sales organizations."
+  - id: finance-controller
+    role: Finance Controller
+    demo_name: Daniel Ortiz
+    description: "Billing documents: billed revenue by period, currency mix and cancellations."
+    audience: management
+    views: [revenue-overview, billing-documents]
+    query_tool: query_billing
+    default_scope: {}
+    scope_label: All data
+    assistant_text: "You help {name}, a Finance Controller, who tracks billed revenue and billing documents."
+  - id: production-manager
+    role: Production Manager
+    demo_name: Arjun Rao
+    description: "Production orders for plant 1710: open, released and overdue orders, and yield."
+    audience: management
+    views: [production-overview, production-orders]
+    query_tool: query_production_orders
+    default_scope:
+      plants: ["1710"]
+    scope_label: Plant 1710
+    assistant_text: "You help {name}, a Production Manager responsible for {scope_phrase} only."

@@ -1,0 +1,94 @@
+/* Column filters, sorting, Clear all filters and the Columns menu: shared by every management and employee table
+   (client, 3 Dec 2026: the same Excel-like filter on every column of every table). */
+.m-link { border: 0; background: none; padding: 0; color: var(--e-primary, #2451f6); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.m-link:hover { text-decoration: underline; }
+.m-link:disabled { color: #94a3b8; cursor: default; text-decoration: none; }
+.m-sort { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; white-space: nowrap; }
+.m-sort:focus-visible { outline: 2px solid var(--e-primary); outline-offset: 2px; }
+.m-th { display: inline-flex; align-items: center; gap: 4px; }
+.num .m-th { justify-content: flex-end; }
+.m-colfilter { display: inline-flex; }
+.m-colfilter-btn { width: 20px; height: 20px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: none; color: #94a3b8; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.m-colfilter-btn:hover { background: #eef4ff; color: #2451f6; }
+.m-colfilter-btn.is-on { background: #2451f6; border-color: #2451f6; color: #fff; }
+.m-colfilter-btn:focus-visible { outline: 2px solid #2451f6; outline-offset: 1px; }
+.m-table th.is-filtered { color: #2451f6; }
+.m-filter-status { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: #475569; white-space: nowrap; }
+
+.m-colpop { z-index: 60; width: 260px; overflow: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .14); padding: 10px; font-family: Poppins, system-ui, sans-serif; font-size: 12px; color: #0f172a;
+  display: flex; flex-direction: column; gap: 8px; }
+.m-colpop-search, .m-colpop input[type="number"], .m-colpop select { width: 100%; box-sizing: border-box; height: 30px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 8px; font: inherit; font-size: 12px; background: #fff; }
+.m-colpop-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
+.m-colpop-list label { display: flex; align-items: center; gap: 8px; padding: 4px 2px; cursor: pointer; border-radius: 4px; }
+.m-colpop-list label:hover { background: #f1f5f9; }
+.m-colpop-list span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-colpop-list small { color: #94a3b8; font-size: 11px; }
+.m-colpop-none { color: #94a3b8; padding: 6px 2px; }
+.m-colpop-range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.m-colpop-range label, .m-colpop-year { display: flex; flex-direction: column; gap: 3px; color: #475569; }
+.m-colpop-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.m-colpop-months button { height: 28px; padding: 0 4px; border: 1px solid #e2e8f0; border-radius: 5px; background: #fff; color: #0f172a; font: inherit; font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; text-indent: 0; opacity: 1; }
+.m-colpop-months button:first-child { grid-column: 1 / -1; }
+.m-colpop-months button:hover { border-color: #2451f6; color: #2451f6; background: #eef4ff; }
+.m-colpop-months button.is-on { border-color: #2451f6; color: #fff; background: #2451f6; }
+.m-colpop-months button:focus-visible { outline: 2px solid #2451f6; outline-offset: 1px; }
+.m-colpop .m-link { color: #2451f6; }
+.m-colpop-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #f1f5f9; }
+.m-colpop-done { height: 28px; padding: 0 14px; border: 0; border-radius: 6px; background: #2451f6; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+/* phones: the same editors inside the bottom sheet */
+.sheet.m-colpop { width: auto; box-shadow: none; border: 0; }
+
+/* Column resize, hide and the Columns menu (management-sales-plan-refinements) */
+.m-table th { position: relative; }
+.m-col-resize { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 2; touch-action: none; }
+.m-col-resize::after { content: ""; position: absolute; top: 25%; bottom: 25%; left: 3px; width: 1px; background: #cbd5e1; opacity: 0; }
+.m-table th:hover .m-col-resize::after, .m-col-resize:focus-visible::after { opacity: 1; }
+.m-col-resize:focus-visible { outline: 2px solid #2451f6; outline-offset: -2px; }
+.m-colmenu { display: inline-flex; }
+.m-colmenu-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #334155; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.m-colmenu-btn:hover { border-color: #2451f6; color: #2451f6; }
+.m-colpop-all { border-bottom: 1px solid #eef2f7; font-weight: 600; }
+@media (max-width: 640px), (pointer: coarse) { .m-col-resize { display: none; } }
+
+/* The same pop-up and tools on the employee screens (client, 3 Dec 2026) */
+.e-ym-pop.m-colpop { width: 260px; padding: 10px; border-color: #e2e8f0; }
+.m-clear-filters { gap: 5px; }
+.m-card-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.e-sheet-tools { display: flex; align-items: center; gap: 10px; margin: 0 12px 0 auto; flex-wrap: wrap; justify-content: flex-end; }
+.e-sheet-tools + .e-needs-reason { margin-left: 0; }
+.e-grid-heads th .m-th { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; }
+.e-grid-heads .e-sort-btn { white-space: normal; text-align: left; font-size: inherit; line-height: 1.3; color: inherit; }
+.e-grid-heads th.is-filtered { color: #2451f6; }
+.e-sheet--delay .e-grid-heads th .m-th { justify-content: center; }
+
+/* Calendar filter of date, week and month columns (client, 3 Dec 2026) */
+.m-colpop-months button:first-child { grid-column: 1 / -1; }
+.m-colpop-weeks { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; }
+.m-colpop-weeks button { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: 5px; background: #fff; color: #0f172a; font: inherit; font-size: 12px; cursor: pointer; }
+.m-colpop-weeks button span { color: #64748b; font-size: 11px; }
+.m-colpop-weeks button:hover { border-color: #2451f6; background: #eef4ff; }
+.m-colpop-weeks button.is-on { border-color: #2451f6; background: #2451f6; color: #fff; }
+.m-colpop-weeks button.is-on span { color: #e0e7ff; }
+.m-colpop-blank { height: 28px; padding: 0 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; color: #0f172a; font: inherit; font-size: 12px; cursor: pointer; }
+.m-colpop-blank.is-on { border-color: #2451f6; background: #2451f6; color: #fff; }
+
+/* A narrowed column keeps its sort and filter buttons; only the name is cut short (client, 3 Dec 2026) */
+.m-th { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.num .m-th { justify-content: flex-end; }
+.m-th .m-sort { min-width: 0; max-width: 100%; }
+.m-sort-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-th .m-sort svg, .m-th .m-colfilter, .m-th .m-colfilter-btn { flex: none; }
+/* Employee grid headings wrap by whole words, as before; the name is never squeezed to nothing (fix, 3 Dec 2026) */
+.e-grid-heads .m-th { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 3px; max-width: 100%; min-width: 0; }
+.e-grid-heads .m-th .m-sort { min-width: 0; flex: 0 1 auto; }
+/* the name wraps by whole words; a column narrower than a word cuts the word, never the sort and filter buttons */
+.e-grid-heads .m-sort-label { min-width: 0; overflow: hidden; white-space: normal; overflow-wrap: normal; word-break: normal; text-overflow: ellipsis; }
+.e-grid-heads th { overflow: hidden; }
+.e-grid-heads .m-th { width: 100%; justify-content: space-between; }
+
+/* Employee tables: scroll sideways, every column can be dragged wider or narrower (client, 3 Dec 2026) */
+.e-grid--sized { width: auto; }
+.e-grid-heads th { position: relative; }
+.e-grid-heads th:hover .m-col-resize::after, .e-grid-heads .m-col-resize:focus-visible::after { opacity: 1; }
+.e-grid-scroll { overflow: auto; }

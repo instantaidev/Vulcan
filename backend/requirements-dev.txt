@@ -1,0 +1,6 @@
+# Everything a developer needs: the runtime packages plus the test tools.
+-r requirements.txt
+pytest==8.3.4
+httpx>=0.27  # FastAPI TestClient
+aiosmtpd>=1.4.6  # local SMTP server for the email adapter tests
+pypdf==6.21.2  # read the text back out of generated PDFs

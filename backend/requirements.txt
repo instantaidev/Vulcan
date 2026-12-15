@@ -1,0 +1,12 @@
+# Runtime dependencies only: this file is what the Docker image installs.
+# Test tools live in requirements-dev.txt.
+fastapi==0.115.6
+uvicorn==0.34.0
+requests==2.32.3
+python-dotenv==1.0.1
+google-genai>=1.40.0
+argon2-cffi>=23.1.0
+PyYAML>=6.0
+reportlab==5.1.0  # PDF of the planning screens attached to report emails
+openpyxl==3.1.5  # Excel export of the Employee tables
+google-cloud-bigquery==3.47.0  # BigQuery data source and warehouse build

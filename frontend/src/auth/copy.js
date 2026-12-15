@@ -1,0 +1,100 @@
+// Every user-visible string of the auth screens, word for word from the `Login Pages` design (including its
+// "6- digit", "performance , safety" and lowercase "confirm your Password"). Fix them here if the client asks.
+
+export const copy = {
+  hero: {
+    title: "Powering Industry Through Engineering",
+    sub: "Reliable engineering solutions built for performance , safety and scale.",
+    logoAlt: "Vulcan",
+  },
+  skipLink: "Skip to form",
+  login: {
+    title: "Welcome back",
+    sub: "Sign in to continue to your dashboard",
+    dataSource: "Data source",
+    emailLabel: "Email address",
+    emailPlaceholder: "Enter your work email",
+    passwordLabel: "Password",
+    passwordPlaceholder: "Enter your Password",
+    remember: "Remember me",
+    forgot: "Forgot Password ?",
+    submit: "Sign in",
+    noAccount: "Don’t have an account?",
+    contact: "Contact Administrator",
+    contactSubject: "Account request",
+    emailRequired: "Enter your email address.",
+    passwordRequired: "Enter your password.",
+    invalid: "Invalid email or password.",
+    locked: (mm, ss) => `Too many attempts. Try again in ${mm}:${ss}.`,
+    lockedNow: "Too many attempts. Try again later.",
+    sessionExpired: "Your session expired. Please sign in again.",
+    networkOnly: "Planning pages are available only from the Vulcan office network. Please connect from the office.",
+    network: "Could not reach the server. Check your connection and try again.",
+    show: "Show password",
+    hide: "Hide password",
+  },
+  forgot: {
+    title: "Forgot your Password ?",
+    sub: "Don’t worry. Enter your email address & we’ll send you a verification code.",
+    emailLabel: "Enter work Email address",
+    emailPlaceholder: "Enter your work email",
+    submit: "Send OTP",
+    back: "Back to Login",
+    emailRequired: "Enter your work email.",
+    network: "Could not reach the server. Check your connection and try again.",
+  },
+  otp: {
+    title: "Verify OTP",
+    // Channel-aware (OTP_CHANNEL): the backend says how the code was delivered.
+    instruction: { email: "Enter the 6- digit code sent to your email address.",
+                   whatsapp: "Enter the 6- digit code sent to your WhatsApp number." },
+    label: "Enter OTP",
+    digit: (i, n) => `Digit ${i} of ${n}`,
+    resendIn: (mm, ss) => `Resend code in ${mm}:${ss}`,
+    resend: "Resend code",
+    resent: "A new code has been sent.",
+    submit: "Verify OTP",
+    back: "Back to Login",
+    invalid: (left) => (left === 1 ? "That code is not correct. 1 attempt left." : `That code is not correct. ${left} attempts left.`),
+    invalidNoCount: "That code is not correct.",
+    expired: "That code has expired. Request a new one.",
+    locked: "Too many wrong codes. Request a new one.",
+    incomplete: "Enter all 6 digits.",
+    cooldown: "Please wait a moment before asking for another code.",
+    limited: "Too many codes requested. Try again later.",
+    network: "Could not reach the server. Check your connection and try again.",
+  },
+  newPassword: {
+    title: "Create New Password",
+    sub: "Your new password must be different from your previous password.",
+    passwordLabel: "Enter your password",
+    passwordPlaceholder: "Enter your Password",
+    confirmLabel: "confirm your Password",
+    confirmPlaceholder: "confirm your Password",
+    submit: "Update Password",
+    mismatch: "The two passwords do not match.",
+    required: "Enter a new password.",
+    tooShort: (min) => `Use at least ${min} characters.`,
+    rulesTitle: "Your password must:",
+    rules: {
+      length: (min) => `Be at least ${min} characters long (a few words work well, e.g. "blue river train 42")`,
+      email: "Not contain the first part of your email address",
+      common: "Not be a common password (e.g. Password@123, Welcome123)",
+      reuse: "Not be one of your last 5 passwords",
+      match: "Match in both boxes",
+    },
+    tokenExpired: "This reset session has expired. Start again from the login page.",
+    network: "Could not reach the server. Check your connection and try again.",
+  },
+  updated: {
+    title: "Password Updated",
+    // As designed, although it repeats the previous screen's line (client question, see design.md).
+    sub: "Your new password must be different from your previous password.",
+    submit: "Back to login",
+  },
+};
+
+export const otpInstruction = (channel) => copy.otp.instruction[channel === "whatsapp" ? "whatsapp" : "email"];
+
+export const pad2 = (n) => String(n).padStart(2, "0");
+export const mmss = (seconds) => [pad2(Math.floor(seconds / 60)), pad2(seconds % 60)];

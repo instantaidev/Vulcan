@@ -1,0 +1,6049 @@
+{
+  "session": {
+    "id": "management",
+    "name": "Bo Boss",
+    "role": "Management",
+    "initials": "BB",
+    "description": "Reads sales, delays and reports across every department. Read-only.",
+    "home": "/planning/sales-overview",
+    "scopeLabel": "All departments",
+    "entities": [
+      "sales-plan"
+    ],
+    "tools": [
+      "navigate_to",
+      "get_screen_state",
+      "set_table_rows",
+      "sort_table",
+      "apply_filter",
+      "clear_filters",
+      "scroll_to",
+      "highlight",
+      "open_record",
+      "change_chart",
+      "get_kpi",
+      "get_record",
+      "query_sales_plan"
+    ],
+    "capabilities": [
+      "all-departments",
+      "email-reports",
+      "manage-members"
+    ],
+    "audience": "management",
+    "views": [
+      {
+        "id": "plan-overview",
+        "label": "Sales Overview",
+        "path": "/planning/sales-overview",
+        "entity": "sales-plan",
+        "kind": "dashboard",
+        "group": null,
+        "icon": "dashboard",
+        "status": "active"
+      },
+      {
+        "id": "customer-delays",
+        "label": "Customer delays",
+        "path": "/planning/customer-delays",
+        "entity": "sales-plan",
+        "kind": "dashboard",
+        "group": null,
+        "icon": "clock",
+        "status": "active"
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "path": "/settings",
+        "entity": "sales-plan",
+        "kind": "page",
+        "group": null,
+        "icon": "settings",
+        "status": "active"
+      }
+    ],
+    "fullName": "Bo Boss",
+    "email": "boss@example.com",
+    "designation": null,
+    "memberSince": "2027-01-15",
+    "organisation": "Vulcan",
+    "location": null,
+    "dataSource": "simulated"
+  },
+  "context": {
+    "divisions": [
+      {
+        "id": "MMP",
+        "label": "MMP",
+        "dataNote": null,
+        "lineCount": 762
+      },
+      {
+        "id": "GEARS",
+        "label": "Gears",
+        "dataNote": null,
+        "lineCount": 541
+      }
+    ],
+    "statuses": [
+      {
+        "id": "planned",
+        "label": "PLANNED",
+        "tone": "slate"
+      },
+      {
+        "id": "mkt-approval",
+        "label": "MKT APPROVAL",
+        "tone": "yellow"
+      },
+      {
+        "id": "design",
+        "label": "DESIGN",
+        "tone": "indigo"
+      },
+      {
+        "id": "process",
+        "label": "PROCESS",
+        "tone": "blue"
+      },
+      {
+        "id": "rm-release",
+        "label": "RM RELEASE",
+        "tone": "yellow"
+      },
+      {
+        "id": "qa-review",
+        "label": "QA REVIEW",
+        "tone": "purple"
+      },
+      {
+        "id": "in-production",
+        "label": "IN PRODUCTION",
+        "tone": "green"
+      },
+      {
+        "id": "ready",
+        "label": "READY",
+        "tone": "green"
+      },
+      {
+        "id": "hold",
+        "label": "HOLD",
+        "tone": "red"
+      },
+      {
+        "id": "dispatched",
+        "label": "DISPATCHED",
+        "tone": "green",
+        "system": true
+      }
+    ],
+    "categories": [
+      {
+        "id": "design",
+        "label": "Design"
+      },
+      {
+        "id": "raw-material",
+        "label": "Raw Material"
+      },
+      {
+        "id": "qa",
+        "label": "QA"
+      },
+      {
+        "id": "mitigation",
+        "label": "Mitigation"
+      },
+      {
+        "id": "external",
+        "label": "External"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "design-hold",
+        "label": "Design hold",
+        "category": "design",
+        "counts": true
+      },
+      {
+        "id": "design-change",
+        "label": "Design change",
+        "category": "design",
+        "counts": true
+      },
+      {
+        "id": "drawing-approval",
+        "label": "Drawing approval pending",
+        "category": "design",
+        "counts": true
+      },
+      {
+        "id": "raw-material",
+        "label": "Raw material",
+        "category": "raw-material",
+        "counts": true
+      },
+      {
+        "id": "material-stock",
+        "label": "Material out of stock",
+        "category": "raw-material",
+        "counts": true
+      },
+      {
+        "id": "qa-rejection",
+        "label": "QA rejection",
+        "category": "qa",
+        "counts": true
+      },
+      {
+        "id": "qa-clearing",
+        "label": "QA clearing",
+        "category": "qa",
+        "counts": true
+      },
+      {
+        "id": "mitigation",
+        "label": "Mitigation",
+        "category": "mitigation",
+        "counts": true
+      },
+      {
+        "id": "logistics",
+        "label": "Logistics",
+        "category": "mitigation",
+        "counts": true
+      },
+      {
+        "id": "vehicle",
+        "label": "Vehicle availability",
+        "category": "mitigation",
+        "counts": true
+      },
+      {
+        "id": "documentation",
+        "label": "Documentation",
+        "category": "mitigation",
+        "counts": true
+      },
+      {
+        "id": "customer-clearance",
+        "label": "Waiting for Customer clearance",
+        "category": "external",
+        "counts": false
+      },
+      {
+        "id": "insufficient-customer-data",
+        "label": "Insufficient data from customer",
+        "category": "external",
+        "counts": false
+      }
+    ],
+    "graceWeeks": 1.0,
+    "dispatchTag": "SL10",
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "currentFy": 2026,
+    "fyList": [
+      {
+        "fy": 2026,
+        "label": "FY 26-27"
+      },
+      {
+        "fy": 2025,
+        "label": "FY 25-26"
+      }
+    ],
+    "currentWeek": {
+      "fy": 2026,
+      "week": 26,
+      "label": "W26",
+      "start": "2026-09-23",
+      "end": "2026-09-29",
+      "range": "23 Sep — 29 Sep"
+    },
+    "months": {
+      "2026": [
+        {
+          "month": "2026-04",
+          "label": "Apr",
+          "frozen": true
+        },
+        {
+          "month": "2026-05",
+          "label": "May",
+          "frozen": true
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun",
+          "frozen": true
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul",
+          "frozen": true
+        },
+        {
+          "month": "2026-08",
+          "label": "Aug",
+          "frozen": true
+        },
+        {
+          "month": "2026-09",
+          "label": "Sep",
+          "frozen": true
+        },
+        {
+          "month": "2026-10",
+          "label": "Oct",
+          "frozen": false
+        },
+        {
+          "month": "2026-11",
+          "label": "Nov",
+          "frozen": false
+        },
+        {
+          "month": "2026-12",
+          "label": "Dec",
+          "frozen": false
+        },
+        {
+          "month": "2027-01",
+          "label": "Jan",
+          "frozen": false
+        },
+        {
+          "month": "2027-02",
+          "label": "Feb",
+          "frozen": false
+        },
+        {
+          "month": "2027-03",
+          "label": "Mar",
+          "frozen": false
+        }
+      ],
+      "2025": [
+        {
+          "month": "2025-04",
+          "label": "Apr",
+          "frozen": true
+        },
+        {
+          "month": "2025-05",
+          "label": "May",
+          "frozen": true
+        },
+        {
+          "month": "2025-06",
+          "label": "Jun",
+          "frozen": true
+        },
+        {
+          "month": "2025-07",
+          "label": "Jul",
+          "frozen": true
+        },
+        {
+          "month": "2025-08",
+          "label": "Aug",
+          "frozen": true
+        },
+        {
+          "month": "2025-09",
+          "label": "Sep",
+          "frozen": true
+        },
+        {
+          "month": "2025-10",
+          "label": "Oct",
+          "frozen": true
+        },
+        {
+          "month": "2025-11",
+          "label": "Nov",
+          "frozen": true
+        },
+        {
+          "month": "2025-12",
+          "label": "Dec",
+          "frozen": true
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan",
+          "frozen": true
+        },
+        {
+          "month": "2026-02",
+          "label": "Feb",
+          "frozen": true
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar",
+          "frozen": true
+        }
+      ]
+    },
+    "frozen": {
+      "2025-04": {
+        "frozenAt": "2025-03-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-05": {
+        "frozenAt": "2025-04-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-06": {
+        "frozenAt": "2025-05-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-07": {
+        "frozenAt": "2025-06-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-08": {
+        "frozenAt": "2025-07-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-09": {
+        "frozenAt": "2025-08-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-10": {
+        "frozenAt": "2025-09-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-11": {
+        "frozenAt": "2025-10-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2025-12": {
+        "frozenAt": "2025-11-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-01": {
+        "frozenAt": "2025-12-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-02": {
+        "frozenAt": "2026-01-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-03": {
+        "frozenAt": "2026-02-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-04": {
+        "frozenAt": "2026-03-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-05": {
+        "frozenAt": "2026-04-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-06": {
+        "frozenAt": "2026-05-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-07": {
+        "frozenAt": "2026-06-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-08": {
+        "frozenAt": "2026-07-28T06:00:00",
+        "frozenBy": "system"
+      },
+      "2026-09": {
+        "frozenAt": "2026-08-28T06:00:00",
+        "frozenBy": "system"
+      }
+    },
+    "frozenThrough": "2026-09",
+    "frozenThroughLabel": "Sep 26 and earlier frozen",
+    "customers": [
+      {
+        "id": "C-2005",
+        "name": "Alstom",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-4006",
+        "name": "BHEL",
+        "division": "MMP"
+      },
+      {
+        "id": "C-4004",
+        "name": "Customer D",
+        "division": "MMP"
+      },
+      {
+        "id": "C-1007",
+        "name": "Customer E",
+        "division": "MMP"
+      },
+      {
+        "id": "C-3003",
+        "name": "Customer F",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-4005",
+        "name": "Customer G",
+        "division": "MMP"
+      },
+      {
+        "id": "C-2004",
+        "name": "Doosan",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-4001",
+        "name": "FAB Eng. Works",
+        "division": "MMP"
+      },
+      {
+        "id": "C-2003",
+        "name": "GE Power",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-3001",
+        "name": "ISS Global Ltd",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-1003",
+        "name": "JSW Steel",
+        "division": "MMP"
+      },
+      {
+        "id": "C-4002",
+        "name": "L&T Ltd (Power)",
+        "division": "MMP"
+      },
+      {
+        "id": "C-4003",
+        "name": "L&T Power",
+        "division": "MMP"
+      },
+      {
+        "id": "C-1008",
+        "name": "Mitsubishi",
+        "division": "MMP"
+      },
+      {
+        "id": "C-1001",
+        "name": "MPP Industries",
+        "division": "MMP"
+      },
+      {
+        "id": "C-1004",
+        "name": "NMDC Limited",
+        "division": "MMP"
+      },
+      {
+        "id": "C-2002",
+        "name": "Siemens",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-2001",
+        "name": "Siemens Energy",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-1006",
+        "name": "Sterling & Wilson",
+        "division": "MMP"
+      },
+      {
+        "id": "C-1002",
+        "name": "Tata Steel Limited",
+        "division": "MMP"
+      },
+      {
+        "id": "C-3002",
+        "name": "TMEIC India",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-2006",
+        "name": "Toshiba",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-3004",
+        "name": "Toshiba JSW",
+        "division": "GEARS"
+      },
+      {
+        "id": "C-1005",
+        "name": "Vedanta",
+        "division": "MMP"
+      }
+    ],
+    "capabilities": [
+      "all-departments",
+      "email-reports",
+      "manage-members"
+    ],
+    "notifications": {
+      "openDelaysWithoutReason": 4
+    },
+    "sourceInfo": {
+      "source": "simulated",
+      "syncedAt": null,
+      "asOfPinned": true
+    },
+    "unavailableFields": []
+  },
+  "overview": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "fyLabel": "FY 26-27",
+    "quarter": 2,
+    "quarterLabel": "Q2 FY26-27 (Jul–Sep)",
+    "filters": {
+      "division": null,
+      "customer": null,
+      "from": "2026-09"
+    },
+    "cards": {
+      "totalPlan": {
+        "value": 459400268.49,
+        "label": "Fiscal Year 2026-2027",
+        "previousFyPlan": 408427261.5,
+        "changePercent": 12.5
+      },
+      "pendingAnnual": {
+        "value": 249959167.59,
+        "count": 339
+      },
+      "dispatchedYtd": {
+        "value": 217700131.45,
+        "yoyPercent": 12.4,
+        "target": 259600096.21,
+        "progress": 83.9
+      },
+      "deadlinesRisk": {
+        "count": 25,
+        "value": 52137347.36
+      },
+      "annualPlan": {
+        "value": 459400268.49,
+        "label": "1st April 2026 to 31st March 2027",
+        "start": "2026-04-01",
+        "end": "2027-03-31",
+        "previousFyPlan": 408427261.5,
+        "changePercent": 12.5
+      },
+      "invoicedYtd": {
+        "value": 217700131.45,
+        "previous": 193700052.8,
+        "changePercent": 12.4,
+        "against": "same period last year"
+      },
+      "invoicePending": {
+        "value": 241700137.04,
+        "basis": "Total annual sales plan minus invoiced till date"
+      },
+      "carryForward": {
+        "value": 87654321.0,
+        "count": 4,
+        "fy": 2027,
+        "label": "FY 2027-28"
+      }
+    },
+    "sparklines": {
+      "quarterTarget": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 35518072.3
+        },
+        {
+          "month": "2026-06",
+          "value": 33516005.3
+        },
+        {
+          "month": "2026-07",
+          "value": 51750603.35
+        },
+        {
+          "month": "2026-08",
+          "value": 46995431.2
+        },
+        {
+          "month": "2026-09",
+          "value": 52853993.36
+        }
+      ],
+      "totalPlan": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 74484063.0
+        },
+        {
+          "month": "2026-06",
+          "value": 108000068.3
+        },
+        {
+          "month": "2026-07",
+          "value": 159750671.65
+        },
+        {
+          "month": "2026-08",
+          "value": 206746102.85
+        },
+        {
+          "month": "2026-09",
+          "value": 259600096.21
+        }
+      ],
+      "pendingAnnual": [
+        {
+          "month": "2026-04",
+          "value": 428693308.34
+        },
+        {
+          "month": "2026-05",
+          "value": 393275235.99
+        },
+        {
+          "month": "2026-06",
+          "value": 359759230.69
+        },
+        {
+          "month": "2026-07",
+          "value": 323142545.14
+        },
+        {
+          "month": "2026-08",
+          "value": 289609111.44
+        },
+        {
+          "month": "2026-09",
+          "value": 249959167.59
+        }
+      ],
+      "dispatchedYtd": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 74384063.05
+        },
+        {
+          "month": "2026-06",
+          "value": 107900068.35
+        },
+        {
+          "month": "2026-07",
+          "value": 144516753.9
+        },
+        {
+          "month": "2026-08",
+          "value": 178050187.6
+        },
+        {
+          "month": "2026-09",
+          "value": 217700131.45
+        }
+      ],
+      "deadlines": [
+        {
+          "month": "2026-04",
+          "value": 63.0
+        },
+        {
+          "month": "2026-05",
+          "value": 64.0
+        },
+        {
+          "month": "2026-06",
+          "value": 65.0
+        },
+        {
+          "month": "2026-07",
+          "value": 62.0
+        },
+        {
+          "month": "2026-08",
+          "value": 69.0
+        },
+        {
+          "month": "2026-09",
+          "value": 71.0
+        }
+      ],
+      "annualPlan": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 74484063.0
+        },
+        {
+          "month": "2026-06",
+          "value": 108000068.3
+        },
+        {
+          "month": "2026-07",
+          "value": 159750671.65
+        },
+        {
+          "month": "2026-08",
+          "value": 206746102.85
+        },
+        {
+          "month": "2026-09",
+          "value": 259600096.21
+        }
+      ],
+      "invoicedYtd": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 74384063.05
+        },
+        {
+          "month": "2026-06",
+          "value": 107900068.35
+        },
+        {
+          "month": "2026-07",
+          "value": 144516753.9
+        },
+        {
+          "month": "2026-08",
+          "value": 178050187.6
+        },
+        {
+          "month": "2026-09",
+          "value": 217700131.45
+        }
+      ],
+      "pendingToDate": [
+        {
+          "month": "2026-04",
+          "value": 0.0
+        },
+        {
+          "month": "2026-05",
+          "value": 99999.95
+        },
+        {
+          "month": "2026-06",
+          "value": 99999.95
+        },
+        {
+          "month": "2026-07",
+          "value": 15233917.75
+        },
+        {
+          "month": "2026-08",
+          "value": 28695915.25
+        },
+        {
+          "month": "2026-09",
+          "value": 41899964.76
+        }
+      ],
+      "ready": [
+        {
+          "month": "2026-04",
+          "value": null
+        },
+        {
+          "month": "2026-05",
+          "value": null
+        },
+        {
+          "month": "2026-06",
+          "value": null
+        },
+        {
+          "month": "2026-07",
+          "value": null
+        },
+        {
+          "month": "2026-08",
+          "value": null
+        },
+        {
+          "month": "2026-09",
+          "value": null
+        }
+      ],
+      "monthTarget": [
+        {
+          "month": "2026-04",
+          "value": 38965990.7
+        },
+        {
+          "month": "2026-05",
+          "value": 35518072.3
+        },
+        {
+          "month": "2026-06",
+          "value": 33516005.3
+        },
+        {
+          "month": "2026-07",
+          "value": 51750603.35
+        },
+        {
+          "month": "2026-08",
+          "value": 46995431.2
+        },
+        {
+          "month": "2026-09",
+          "value": 52853993.36
+        }
+      ]
+    },
+    "salesTrend": [
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "sales": 38965990.7,
+        "target": 38965990.7,
+        "frozen": true
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "sales": 35418072.35,
+        "target": 35518072.3,
+        "frozen": true
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "sales": 33516005.3,
+        "target": 33516005.3,
+        "frozen": true
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "sales": 36616685.55,
+        "target": 51750603.35,
+        "frozen": true
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "sales": 33533433.7,
+        "target": 46995431.2,
+        "frozen": true
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "sales": 39649943.85,
+        "target": 52853993.36,
+        "frozen": true
+      }
+    ],
+    "quarterOptions": [
+      {
+        "fy": 2026,
+        "quarter": 4,
+        "label": "Q4 FY26-27 (Jan–Mar)",
+        "current": false
+      },
+      {
+        "fy": 2026,
+        "quarter": 3,
+        "label": "Q3 FY26-27 (Oct–Dec)",
+        "current": false
+      },
+      {
+        "fy": 2026,
+        "quarter": 2,
+        "label": "Q2 FY26-27 (Jul–Sep)",
+        "current": true
+      },
+      {
+        "fy": 2026,
+        "quarter": 1,
+        "label": "Q1 FY26-27 (Apr–Jun)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 4,
+        "label": "Q4 FY25-26 (Jan–Mar)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 3,
+        "label": "Q3 FY25-26 (Oct–Dec)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 2,
+        "label": "Q2 FY25-26 (Jul–Sep)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 1,
+        "label": "Q1 FY25-26 (Apr–Jun)",
+        "current": false
+      }
+    ],
+    "rolling": {
+      "months": [
+        {
+          "month": "2026-09",
+          "label": "SEP 26"
+        },
+        {
+          "month": "2026-10",
+          "label": "OCT 26"
+        },
+        {
+          "month": "2026-11",
+          "label": "NOV 26"
+        }
+      ],
+      "rows": [
+        {
+          "kind": "department",
+          "division": "MMP",
+          "divisionId": "MMP",
+          "label": "MMP",
+          "months": [
+            43472813.26,
+            44621041.8,
+            15602759.2
+          ],
+          "total": 103696614.26
+        },
+        {
+          "kind": "department",
+          "division": "Gears",
+          "divisionId": "GEARS",
+          "label": "Gears",
+          "months": [
+            18097266.9,
+            24226310.18,
+            12258957.9
+          ],
+          "total": 54582534.98
+        }
+      ],
+      "grandTotal": {
+        "months": [
+          61570080.16,
+          68847351.98,
+          27861717.1
+        ],
+        "total": 158279149.24
+      },
+      "divisionCount": 2,
+      "basis": "Live plan from the planning table"
+    },
+    "deadlines": [
+      {
+        "week": "W39",
+        "customer": "Tata Steel Limited",
+        "soLine": "SO-48292/1",
+        "lineId": "SO-48292/1/1",
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "overdue": false,
+        "value": 4500000.0
+      },
+      {
+        "week": "W39",
+        "customer": "JSW Steel",
+        "soLine": "SO-48310/4",
+        "lineId": "SO-48310/4/1",
+        "status": {
+          "id": "hold",
+          "label": "HOLD",
+          "tone": "red"
+        },
+        "overdue": false,
+        "value": 8199999.96
+      },
+      {
+        "week": "W40",
+        "customer": "NMDC Limited",
+        "soLine": "SO-48522/2",
+        "lineId": "SO-48522/2/1",
+        "status": {
+          "id": "planned",
+          "label": "PLANNED",
+          "tone": "slate"
+        },
+        "overdue": false,
+        "value": 3800000.0
+      },
+      {
+        "week": "W40",
+        "customer": "Vedanta",
+        "soLine": "SO-48601/1",
+        "lineId": "SO-48601/1/1",
+        "status": {
+          "id": "planned",
+          "label": "PLANNED",
+          "tone": "slate"
+        },
+        "overdue": false,
+        "value": 7500000.2
+      }
+    ],
+    "deadlinesTotal": 25,
+    "quarters": [
+      {
+        "quarter": 1,
+        "label": "Q1",
+        "plan": 108000068.3,
+        "dispatched": 107900068.35,
+        "efficiency": 98.9,
+        "frozen": true,
+        "started": true
+      },
+      {
+        "quarter": 2,
+        "label": "Q2",
+        "plan": 151600027.91,
+        "dispatched": 109800063.1,
+        "efficiency": 72.9,
+        "frozen": true,
+        "started": true
+      },
+      {
+        "quarter": 3,
+        "label": "Q3",
+        "plan": 122500122.83,
+        "dispatched": 0,
+        "efficiency": 0.0,
+        "frozen": false,
+        "started": false
+      },
+      {
+        "quarter": 4,
+        "label": "Q4",
+        "plan": 77300049.45,
+        "dispatched": 0,
+        "efficiency": 0.0,
+        "frozen": false,
+        "started": false
+      },
+      {
+        "quarter": 0,
+        "label": "Year",
+        "plan": 459400268.49,
+        "dispatched": 217700131.45,
+        "efficiency": 85.5,
+        "frozen": false,
+        "started": true
+      }
+    ],
+    "fyPlanTotal": 459400268.49,
+    "currency": "INR",
+    "unavailableFields": [],
+    "salesBasis": "invoiced value"
+  },
+  "delays": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "fyLabel": "FY 26-27",
+    "filters": {
+      "division": null,
+      "customer": null,
+      "range": "fy",
+      "status": "all",
+      "week": null
+    },
+    "range": {
+      "id": "fy",
+      "start": "2026-04-01",
+      "end": "2026-09-30"
+    },
+    "selected": null,
+    "selectedName": null,
+    "kpis": {
+      "openDelays": 21,
+      "valueAtRisk": 27722347.2,
+      "dispatchedLate": 11,
+      "delayRate": 8.1,
+      "salesOrders": 392
+    },
+    "kpiChanges": {
+      "totalDelays": {
+        "value": 21,
+        "previous": 21,
+        "changePercent": 0.0,
+        "against": "last week",
+        "comparedWith": "2026-09-17"
+      }
+    },
+    "customers": [
+      {
+        "customerId": "C-4002",
+        "customer": "L&T Ltd (Power)",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 23,
+        "salesPlan": 24933408.9,
+        "dispatched": 10833408.95,
+        "openDelays": 5,
+        "valueAtRisk": 6439999.95,
+        "lateDispatches": 0,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-2004",
+        "customer": "Doosan",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 12,
+        "salesPlan": 10907536.4,
+        "dispatched": 7892829.6,
+        "openDelays": 3,
+        "valueAtRisk": 3014706.8,
+        "lateDispatches": 0,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-3003",
+        "customer": "Customer F",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 20,
+        "salesPlan": 14483555.65,
+        "dispatched": 7960468.8,
+        "openDelays": 2,
+        "valueAtRisk": 6025755.4,
+        "lateDispatches": 0,
+        "topReason": "QA",
+        "topReasonId": "qa"
+      },
+      {
+        "customerId": "C-2001",
+        "customer": "Siemens Energy",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 20,
+        "salesPlan": 13763112.85,
+        "dispatched": 11395855.05,
+        "openDelays": 2,
+        "valueAtRisk": 2367257.8,
+        "lateDispatches": 1,
+        "topReason": "Mitigation",
+        "topReasonId": "mitigation"
+      },
+      {
+        "customerId": "C-2003",
+        "customer": "GE Power",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 18,
+        "salesPlan": 12373215.7,
+        "dispatched": 10163215.7,
+        "openDelays": 1,
+        "valueAtRisk": 2210000.0,
+        "lateDispatches": 1,
+        "topReason": "QA",
+        "topReasonId": "qa"
+      },
+      {
+        "customerId": "C-4004",
+        "customer": "Customer D",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 13,
+        "salesPlan": 8538803.3,
+        "dispatched": 6822739.3,
+        "openDelays": 1,
+        "valueAtRisk": 1716064.0,
+        "lateDispatches": 0,
+        "topReason": "Raw Material",
+        "topReasonId": "raw-material"
+      },
+      {
+        "customerId": "C-1006",
+        "customer": "Sterling & Wilson",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 10,
+        "salesPlan": 6253242.3,
+        "dispatched": 4837261.8,
+        "openDelays": 1,
+        "valueAtRisk": 1415980.5,
+        "lateDispatches": 2,
+        "topReason": "Raw Material",
+        "topReasonId": "raw-material"
+      },
+      {
+        "customerId": "C-1008",
+        "customer": "Mitsubishi",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 15,
+        "salesPlan": 9408582.35,
+        "dispatched": 8198712.35,
+        "openDelays": 1,
+        "valueAtRisk": 1209870.0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-3001",
+        "customer": "ISS Global Ltd",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 18,
+        "salesPlan": 11297461.75,
+        "dispatched": 10193380.0,
+        "openDelays": 1,
+        "valueAtRisk": 1104081.75,
+        "lateDispatches": 0,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-1007",
+        "customer": "Customer E",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 18,
+        "salesPlan": 11376709.8,
+        "dispatched": 10542339.6,
+        "openDelays": 1,
+        "valueAtRisk": 834370.2,
+        "lateDispatches": 0,
+        "topReason": "Raw Material",
+        "topReasonId": "raw-material"
+      },
+      {
+        "customerId": "C-4006",
+        "customer": "BHEL",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 23,
+        "salesPlan": 17690211.35,
+        "dispatched": 17112910.6,
+        "openDelays": 1,
+        "valueAtRisk": 577300.75,
+        "lateDispatches": 2,
+        "topReason": "QA",
+        "topReasonId": "qa"
+      },
+      {
+        "customerId": "C-2005",
+        "customer": "Alstom",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 19,
+        "salesPlan": 13401827.75,
+        "dispatched": 12983393.35,
+        "openDelays": 1,
+        "valueAtRisk": 418434.4,
+        "lateDispatches": 0,
+        "topReason": "Raw Material",
+        "topReasonId": "raw-material"
+      },
+      {
+        "customerId": "C-4005",
+        "customer": "Customer G",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 17,
+        "salesPlan": 9198819.85,
+        "dispatched": 8810294.2,
+        "openDelays": 1,
+        "valueAtRisk": 388525.65,
+        "lateDispatches": 0,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-4001",
+        "customer": "FAB Eng. Works",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 16,
+        "salesPlan": 8607190.6,
+        "dispatched": 8607190.6,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 1,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-1003",
+        "customer": "JSW Steel",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 15,
+        "salesPlan": 18071069.36,
+        "dispatched": 9871069.4,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-4003",
+        "customer": "L&T Power",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 24,
+        "salesPlan": 13025518.45,
+        "dispatched": 13025518.45,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 1,
+        "topReason": "Raw Material",
+        "topReasonId": "raw-material"
+      },
+      {
+        "customerId": "C-1001",
+        "customer": "MPP Industries",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 23,
+        "salesPlan": 13667728.15,
+        "dispatched": 13667728.15,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 1,
+        "topReason": "QA",
+        "topReasonId": "qa"
+      },
+      {
+        "customerId": "C-1004",
+        "customer": "NMDC Limited",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 16,
+        "salesPlan": 6782661.35,
+        "dispatched": 6523344.65,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-2002",
+        "customer": "Siemens",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 7,
+        "salesPlan": 4912785.45,
+        "dispatched": 4912785.45,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 1,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-1002",
+        "customer": "Tata Steel Limited",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 16,
+        "salesPlan": 10720900.35,
+        "dispatched": 6220900.35,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-3002",
+        "customer": "TMEIC India",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 12,
+        "salesPlan": 7614673.75,
+        "dispatched": 7614673.75,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-2006",
+        "customer": "Toshiba",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 21,
+        "salesPlan": 10107388.85,
+        "dispatched": 10107388.85,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 1,
+        "topReason": "Design",
+        "topReasonId": "design"
+      },
+      {
+        "customerId": "C-3004",
+        "customer": "Toshiba JSW",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "sos": 8,
+        "salesPlan": 4631630.35,
+        "dispatched": 3311630.35,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      },
+      {
+        "customerId": "C-1005",
+        "customer": "Vedanta",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "sos": 8,
+        "salesPlan": 6091092.15,
+        "dispatched": 6091092.15,
+        "openDelays": 0,
+        "valueAtRisk": 0,
+        "lateDispatches": 0,
+        "topReason": null,
+        "topReasonId": null
+      }
+    ],
+    "oldest": [
+      {
+        "lineId": "SO-2023-994/10/1",
+        "soLine": "SO-2023-994/10",
+        "customer": "L&T Ltd (Power)",
+        "plannedWeek": "W15",
+        "plannedMonth": "Apr",
+        "lateByWeeks": 24,
+        "reason": "Design change",
+        "status": {
+          "id": "hold",
+          "label": "HOLD",
+          "tone": "red"
+        },
+        "value": 1840000.0
+      },
+      {
+        "lineId": "45005562/010/1",
+        "soLine": "45005562/010",
+        "customer": "L&T Ltd (Power)",
+        "plannedWeek": "W21",
+        "plannedMonth": "May",
+        "lateByWeeks": 18,
+        "reason": null,
+        "status": {
+          "id": "process",
+          "label": "PROCESS",
+          "tone": "blue"
+        },
+        "value": 99999.95
+      },
+      {
+        "lineId": "SO-2023-112/02/1",
+        "soLine": "SO-2023-112/02",
+        "customer": "L&T Ltd (Power)",
+        "plannedWeek": "W25",
+        "plannedMonth": "Jun",
+        "lateByWeeks": 14,
+        "reason": "Material out of stock",
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "value": 1210000.0
+      },
+      {
+        "lineId": "45006025/020/1",
+        "soLine": "45006025/020",
+        "customer": "Customer F",
+        "plannedWeek": "W27",
+        "plannedMonth": "Jun",
+        "lateByWeeks": 12,
+        "reason": null,
+        "status": {
+          "id": "mkt-approval",
+          "label": "MKT APPROVAL",
+          "tone": "yellow"
+        },
+        "value": 1885529.7
+      },
+      {
+        "lineId": "45006033/040/1",
+        "soLine": "45006033/040",
+        "customer": "Doosan",
+        "plannedWeek": "W27",
+        "plannedMonth": "Jun",
+        "lateByWeeks": 12,
+        "reason": null,
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "value": 994654.0
+      },
+      {
+        "lineId": "45006044/040/1",
+        "soLine": "45006044/040",
+        "customer": "Mitsubishi",
+        "plannedWeek": "W27",
+        "plannedMonth": "Jun",
+        "lateByWeeks": 12,
+        "reason": null,
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "value": 1209870.0
+      },
+      {
+        "lineId": "45006077/010/1",
+        "soLine": "45006077/010",
+        "customer": "Sterling & Wilson",
+        "plannedWeek": "W28",
+        "plannedMonth": "Jul",
+        "lateByWeeks": 11,
+        "reason": "Material out of stock",
+        "status": {
+          "id": "design",
+          "label": "DESIGN",
+          "tone": "indigo"
+        },
+        "value": 1415980.5
+      },
+      {
+        "lineId": "45006129/020/1",
+        "soLine": "45006129/020",
+        "customer": "ISS Global Ltd",
+        "plannedWeek": "W28",
+        "plannedMonth": "Jul",
+        "lateByWeeks": 11,
+        "reason": "Design hold",
+        "status": {
+          "id": "design",
+          "label": "DESIGN",
+          "tone": "indigo"
+        },
+        "value": 1104081.75
+      },
+      {
+        "lineId": "45006213/040/1",
+        "soLine": "45006213/040",
+        "customer": "Customer F",
+        "plannedWeek": "W30",
+        "plannedMonth": "Jul",
+        "lateByWeeks": 9,
+        "reason": "QA rejection",
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "value": 4140225.7
+      },
+      {
+        "lineId": "SO-2023-445/01/1",
+        "soLine": "SO-2023-445/01",
+        "customer": "L&T Ltd (Power)",
+        "plannedWeek": "W31",
+        "plannedMonth": "Jul",
+        "lateByWeeks": 8,
+        "reason": "Drawing approval pending",
+        "status": {
+          "id": "mkt-approval",
+          "label": "MKT APPROVAL",
+          "tone": "yellow"
+        },
+        "value": 2400000.0
+      }
+    ],
+    "openDelayCount": 21,
+    "reasons": [
+      {
+        "category": "design",
+        "label": "Design",
+        "count": 6,
+        "share": 28.6
+      },
+      {
+        "category": "raw-material",
+        "label": "Raw Material",
+        "count": 5,
+        "share": 23.8
+      },
+      {
+        "category": "qa",
+        "label": "QA",
+        "count": 4,
+        "share": 19.0
+      },
+      {
+        "category": "mitigation",
+        "label": "Mitigation",
+        "count": 2,
+        "share": 9.5
+      },
+      {
+        "category": "none",
+        "label": "No reason",
+        "count": 4,
+        "share": 19.0
+      }
+    ],
+    "divisionBuckets": [
+      {
+        "division": "MMP",
+        "label": "MMP",
+        "total": 11,
+        "segments": {
+          "1-2": 1,
+          "3-4": 1,
+          "over-4": 9
+        }
+      },
+      {
+        "division": "GEARS",
+        "label": "Gears",
+        "total": 10,
+        "segments": {
+          "1-2": 1,
+          "3-4": 3,
+          "over-4": 6
+        }
+      }
+    ],
+    "ageBuckets": [
+      {
+        "id": "1-2",
+        "label": "1–2 weeks"
+      },
+      {
+        "id": "3-4",
+        "label": "3–4 weeks"
+      },
+      {
+        "id": "over-4",
+        "label": "Over 4 weeks"
+      }
+    ],
+    "delayListByCustomer": [
+      {
+        "customerId": "C-4002",
+        "customer": "L&T Ltd (Power)",
+        "count": 5
+      },
+      {
+        "customerId": "C-4006",
+        "customer": "BHEL",
+        "count": 3
+      },
+      {
+        "customerId": "C-2004",
+        "customer": "Doosan",
+        "count": 3
+      },
+      {
+        "customerId": "C-2001",
+        "customer": "Siemens Energy",
+        "count": 3
+      },
+      {
+        "customerId": "C-1006",
+        "customer": "Sterling & Wilson",
+        "count": 3
+      }
+    ],
+    "weekOptions": [
+      {
+        "id": "all",
+        "label": "All weeks"
+      },
+      {
+        "id": "W39",
+        "label": "W39"
+      },
+      {
+        "id": "W38",
+        "label": "W38"
+      },
+      {
+        "id": "W37",
+        "label": "W37"
+      },
+      {
+        "id": "W36",
+        "label": "W36"
+      },
+      {
+        "id": "W35",
+        "label": "W35"
+      },
+      {
+        "id": "W34",
+        "label": "W34"
+      },
+      {
+        "id": "W33",
+        "label": "W33"
+      },
+      {
+        "id": "W32",
+        "label": "W32"
+      },
+      {
+        "id": "W31",
+        "label": "W31"
+      },
+      {
+        "id": "W30",
+        "label": "W30"
+      },
+      {
+        "id": "W29",
+        "label": "W29"
+      },
+      {
+        "id": "W28",
+        "label": "W28"
+      },
+      {
+        "id": "W27",
+        "label": "W27"
+      },
+      {
+        "id": "W26",
+        "label": "W26"
+      },
+      {
+        "id": "W25",
+        "label": "W25"
+      },
+      {
+        "id": "W24",
+        "label": "W24"
+      },
+      {
+        "id": "W23",
+        "label": "W23"
+      },
+      {
+        "id": "W22",
+        "label": "W22"
+      },
+      {
+        "id": "W21",
+        "label": "W21"
+      },
+      {
+        "id": "W20",
+        "label": "W20"
+      },
+      {
+        "id": "W19",
+        "label": "W19"
+      },
+      {
+        "id": "W18",
+        "label": "W18"
+      },
+      {
+        "id": "W17",
+        "label": "W17"
+      },
+      {
+        "id": "W16",
+        "label": "W16"
+      },
+      {
+        "id": "W15",
+        "label": "W15"
+      },
+      {
+        "id": "W14",
+        "label": "W14"
+      },
+      {
+        "id": "W13",
+        "label": "W13"
+      },
+      {
+        "id": "W12",
+        "label": "W12"
+      },
+      {
+        "id": "W11",
+        "label": "W11"
+      },
+      {
+        "id": "W10",
+        "label": "W10"
+      },
+      {
+        "id": "W9",
+        "label": "W9"
+      },
+      {
+        "id": "W8",
+        "label": "W8"
+      },
+      {
+        "id": "W7",
+        "label": "W7"
+      },
+      {
+        "id": "W6",
+        "label": "W6"
+      },
+      {
+        "id": "W5",
+        "label": "W5"
+      },
+      {
+        "id": "W4",
+        "label": "W4"
+      },
+      {
+        "id": "W3",
+        "label": "W3"
+      },
+      {
+        "id": "W2",
+        "label": "W2"
+      },
+      {
+        "id": "W1",
+        "label": "W1"
+      }
+    ],
+    "currency": "INR"
+  },
+  "search": {
+    "q": "SO-2023",
+    "customers": [],
+    "lines": [
+      {
+        "lineId": "SO-2023-994/10/1",
+        "soLine": "SO-2023-994/10",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--994",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-112/02/1",
+        "soLine": "SO-2023-112/02",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--112",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-445/01/1",
+        "soLine": "SO-2023-445/01",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--445",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-562/15/1",
+        "soLine": "SO-2023-562/15",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--562",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-871/01/1",
+        "soLine": "SO-2023-871/01",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--871",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-912/04/1",
+        "soLine": "SO-2023-912/04",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--912",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-002/09/1",
+        "soLine": "SO-2023-002/09",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--002",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      },
+      {
+        "lineId": "SO-2023-014/01/1",
+        "soLine": "SO-2023-014/01",
+        "customer": "L&T Ltd (Power)",
+        "material": "MAT--014",
+        "description": "Turbine Casing Component",
+        "division": "MMP"
+      }
+    ]
+  },
+  "overview_one": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "fyLabel": "FY 26-27",
+    "quarter": 2,
+    "quarterLabel": "Q2 FY26-27 (Jul–Sep)",
+    "filters": {
+      "division": "GEARS",
+      "customer": null,
+      "from": "2026-09"
+    },
+    "cards": {
+      "totalPlan": {
+        "value": 189326167.33,
+        "label": "Fiscal Year 2026-2027",
+        "previousFyPlan": 161898572.9,
+        "changePercent": 16.9
+      },
+      "pendingAnnual": {
+        "value": 99760387.18,
+        "count": 146
+      },
+      "dispatchedYtd": {
+        "value": 86535620.9,
+        "yoyPercent": 13.6,
+        "target": 106523347.75,
+        "progress": 81.2
+      },
+      "deadlinesRisk": {
+        "count": 10,
+        "value": 15555236.15
+      },
+      "annualPlan": {
+        "value": 189326167.33,
+        "label": "1st April 2026 to 31st March 2027",
+        "start": "2026-04-01",
+        "end": "2027-03-31",
+        "previousFyPlan": 161898572.9,
+        "changePercent": 16.9
+      },
+      "invoicedYtd": {
+        "value": 86535620.9,
+        "previous": 76165291.95,
+        "changePercent": 13.6,
+        "against": "same period last year"
+      },
+      "invoicePending": {
+        "value": 102790546.43,
+        "basis": "Total annual sales plan minus invoiced till date"
+      }
+    },
+    "sparklines": {
+      "quarterTarget": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 11797735.05
+        },
+        {
+          "month": "2026-06",
+          "value": 13346799.65
+        },
+        {
+          "month": "2026-07",
+          "value": 28105786.0
+        },
+        {
+          "month": "2026-08",
+          "value": 20174621.85
+        },
+        {
+          "month": "2026-09",
+          "value": 17874151.5
+        }
+      ],
+      "totalPlan": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 27021988.75
+        },
+        {
+          "month": "2026-06",
+          "value": 40368788.4
+        },
+        {
+          "month": "2026-07",
+          "value": 68474574.4
+        },
+        {
+          "month": "2026-08",
+          "value": 88649196.25
+        },
+        {
+          "month": "2026-09",
+          "value": 106523347.75
+        }
+      ],
+      "pendingAnnual": [
+        {
+          "month": "2026-04",
+          "value": 171071754.38
+        },
+        {
+          "month": "2026-05",
+          "value": 159274019.33
+        },
+        {
+          "month": "2026-06",
+          "value": 145927219.68
+        },
+        {
+          "month": "2026-07",
+          "value": 128268517.48
+        },
+        {
+          "month": "2026-08",
+          "value": 114725322.63
+        },
+        {
+          "month": "2026-09",
+          "value": 99760387.18
+        }
+      ],
+      "dispatchedYtd": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 27021988.75
+        },
+        {
+          "month": "2026-06",
+          "value": 40368788.4
+        },
+        {
+          "month": "2026-07",
+          "value": 58027490.6
+        },
+        {
+          "month": "2026-08",
+          "value": 71570685.45
+        },
+        {
+          "month": "2026-09",
+          "value": 86535620.9
+        }
+      ],
+      "deadlines": [
+        {
+          "month": "2026-04",
+          "value": 28.0
+        },
+        {
+          "month": "2026-05",
+          "value": 25.0
+        },
+        {
+          "month": "2026-06",
+          "value": 24.0
+        },
+        {
+          "month": "2026-07",
+          "value": 26.0
+        },
+        {
+          "month": "2026-08",
+          "value": 26.0
+        },
+        {
+          "month": "2026-09",
+          "value": 28.0
+        }
+      ],
+      "annualPlan": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 27021988.75
+        },
+        {
+          "month": "2026-06",
+          "value": 40368788.4
+        },
+        {
+          "month": "2026-07",
+          "value": 68474574.4
+        },
+        {
+          "month": "2026-08",
+          "value": 88649196.25
+        },
+        {
+          "month": "2026-09",
+          "value": 106523347.75
+        }
+      ],
+      "invoicedYtd": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 27021988.75
+        },
+        {
+          "month": "2026-06",
+          "value": 40368788.4
+        },
+        {
+          "month": "2026-07",
+          "value": 58027490.6
+        },
+        {
+          "month": "2026-08",
+          "value": 71570685.45
+        },
+        {
+          "month": "2026-09",
+          "value": 86535620.9
+        }
+      ],
+      "pendingToDate": [
+        {
+          "month": "2026-04",
+          "value": 0.0
+        },
+        {
+          "month": "2026-05",
+          "value": 0.0
+        },
+        {
+          "month": "2026-06",
+          "value": 0.0
+        },
+        {
+          "month": "2026-07",
+          "value": 10447083.8
+        },
+        {
+          "month": "2026-08",
+          "value": 17078510.8
+        },
+        {
+          "month": "2026-09",
+          "value": 19987726.85
+        }
+      ],
+      "ready": [
+        {
+          "month": "2026-04",
+          "value": null
+        },
+        {
+          "month": "2026-05",
+          "value": null
+        },
+        {
+          "month": "2026-06",
+          "value": null
+        },
+        {
+          "month": "2026-07",
+          "value": null
+        },
+        {
+          "month": "2026-08",
+          "value": null
+        },
+        {
+          "month": "2026-09",
+          "value": null
+        }
+      ],
+      "monthTarget": [
+        {
+          "month": "2026-04",
+          "value": 15224253.7
+        },
+        {
+          "month": "2026-05",
+          "value": 11797735.05
+        },
+        {
+          "month": "2026-06",
+          "value": 13346799.65
+        },
+        {
+          "month": "2026-07",
+          "value": 28105786.0
+        },
+        {
+          "month": "2026-08",
+          "value": 20174621.85
+        },
+        {
+          "month": "2026-09",
+          "value": 17874151.5
+        }
+      ]
+    },
+    "salesTrend": [
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "sales": 15224253.7,
+        "target": 15224253.7,
+        "frozen": true
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "sales": 11797735.05,
+        "target": 11797735.05,
+        "frozen": true
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "sales": 13346799.65,
+        "target": 13346799.65,
+        "frozen": true
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "sales": 17658702.2,
+        "target": 28105786.0,
+        "frozen": true
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "sales": 13543194.85,
+        "target": 20174621.85,
+        "frozen": true
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "sales": 14964935.45,
+        "target": 17874151.5,
+        "frozen": true
+      }
+    ],
+    "quarterOptions": [
+      {
+        "fy": 2026,
+        "quarter": 4,
+        "label": "Q4 FY26-27 (Jan–Mar)",
+        "current": false
+      },
+      {
+        "fy": 2026,
+        "quarter": 3,
+        "label": "Q3 FY26-27 (Oct–Dec)",
+        "current": false
+      },
+      {
+        "fy": 2026,
+        "quarter": 2,
+        "label": "Q2 FY26-27 (Jul–Sep)",
+        "current": true
+      },
+      {
+        "fy": 2026,
+        "quarter": 1,
+        "label": "Q1 FY26-27 (Apr–Jun)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 4,
+        "label": "Q4 FY25-26 (Jan–Mar)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 3,
+        "label": "Q3 FY25-26 (Oct–Dec)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 2,
+        "label": "Q2 FY25-26 (Jul–Sep)",
+        "current": false
+      },
+      {
+        "fy": 2025,
+        "quarter": 1,
+        "label": "Q1 FY25-26 (Apr–Jun)",
+        "current": false
+      }
+    ],
+    "rolling": {
+      "months": [
+        {
+          "month": "2026-09",
+          "label": "SEP 26"
+        },
+        {
+          "month": "2026-10",
+          "label": "OCT 26"
+        },
+        {
+          "month": "2026-11",
+          "label": "NOV 26"
+        }
+      ],
+      "rows": [
+        {
+          "kind": "department",
+          "division": "Gears",
+          "divisionId": "GEARS",
+          "label": "Gears",
+          "months": [
+            18097266.9,
+            24226310.18,
+            12258957.9
+          ],
+          "total": 54582534.98
+        }
+      ],
+      "grandTotal": {
+        "months": [
+          18097266.9,
+          24226310.18,
+          12258957.9
+        ],
+        "total": 54582534.98
+      },
+      "divisionCount": 1,
+      "basis": "Live plan from the planning table"
+    },
+    "deadlines": [
+      {
+        "week": "W27",
+        "customer": "Customer F",
+        "soLine": "45006025/020",
+        "lineId": "45006025/020/1",
+        "status": {
+          "id": "mkt-approval",
+          "label": "MKT APPROVAL",
+          "tone": "yellow"
+        },
+        "overdue": true,
+        "value": 1885529.7
+      },
+      {
+        "week": "W27",
+        "customer": "Doosan",
+        "soLine": "45006033/040",
+        "lineId": "45006033/040/1",
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "overdue": true,
+        "value": 994654.0
+      },
+      {
+        "week": "W28",
+        "customer": "ISS Global Ltd",
+        "soLine": "45006129/020",
+        "lineId": "45006129/020/1",
+        "status": {
+          "id": "design",
+          "label": "DESIGN",
+          "tone": "indigo"
+        },
+        "overdue": true,
+        "value": 1104081.75
+      },
+      {
+        "week": "W30",
+        "customer": "Customer F",
+        "soLine": "45006213/040",
+        "lineId": "45006213/040/1",
+        "status": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "overdue": true,
+        "value": 4140225.7
+      }
+    ],
+    "deadlinesTotal": 10,
+    "quarters": [
+      {
+        "quarter": 1,
+        "label": "Q1",
+        "plan": 40368788.4,
+        "dispatched": 40368788.4,
+        "efficiency": 98.7,
+        "frozen": true,
+        "started": true
+      },
+      {
+        "quarter": 2,
+        "label": "Q2",
+        "plan": 66154559.35,
+        "dispatched": 46166832.5,
+        "efficiency": 65.1,
+        "frozen": true,
+        "started": true
+      },
+      {
+        "quarter": 3,
+        "label": "Q3",
+        "plan": 50105332.28,
+        "dispatched": 0,
+        "efficiency": 0.0,
+        "frozen": false,
+        "started": false
+      },
+      {
+        "quarter": 4,
+        "label": "Q4",
+        "plan": 32697487.3,
+        "dispatched": 0,
+        "efficiency": 0.0,
+        "frozen": false,
+        "started": false
+      },
+      {
+        "quarter": 0,
+        "label": "Year",
+        "plan": 189326167.33,
+        "dispatched": 86535620.9,
+        "efficiency": 81.2,
+        "frozen": false,
+        "started": true
+      }
+    ],
+    "fyPlanTotal": 189326167.33,
+    "currency": "INR",
+    "unavailableFields": [],
+    "salesBasis": "invoiced value"
+  },
+  "lines": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "sort": "soNumber",
+    "dir": "asc",
+    "offset": 0,
+    "limit": 50,
+    "total": 380,
+    "columns": [
+      {
+        "id": "soNumber",
+        "label": "SO Number"
+      },
+      {
+        "id": "lineItem",
+        "label": "Line Item"
+      },
+      {
+        "id": "schLine",
+        "label": "Sch Line"
+      },
+      {
+        "id": "customer",
+        "label": "Customer"
+      },
+      {
+        "id": "division",
+        "label": "Division"
+      },
+      {
+        "id": "material",
+        "label": "Material Code"
+      },
+      {
+        "id": "description",
+        "label": "Description"
+      },
+      {
+        "id": "orderQty",
+        "label": "Order Qty"
+      },
+      {
+        "id": "openQty",
+        "label": "Open Qty"
+      },
+      {
+        "id": "totalPrice",
+        "label": "Total Price"
+      },
+      {
+        "id": "deliveryDate",
+        "label": "Customer Delivery Date"
+      },
+      {
+        "id": "releaseStatus",
+        "label": "SO Release Status"
+      },
+      {
+        "id": "plannedWeek",
+        "label": "Planned Week"
+      },
+      {
+        "id": "plannedMonth",
+        "label": "Planned Month"
+      },
+      {
+        "id": "delayReason",
+        "label": "Delay Reason"
+      }
+    ],
+    "rows": [
+      {
+        "lineId": "45005019/010/1",
+        "soNumber": "45005019",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "FAB Eng. Works",
+        "customerId": "C-4001",
+        "division": "MMP",
+        "material": "MAT-1701",
+        "description": "Standard Joint P4",
+        "orderQty": 2645,
+        "openQty": 0,
+        "totalPrice": 1420074.05,
+        "deliveryDate": "2026-04-02",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005027/010/1",
+        "soNumber": "45005027",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Mitsubishi",
+        "customerId": "C-1008",
+        "division": "MMP",
+        "material": "MAT-3314",
+        "description": "Crusher Wear Plate",
+        "orderQty": 250,
+        "openQty": 0,
+        "totalPrice": 162655.0,
+        "deliveryDate": "2026-04-02",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005031/040/1",
+        "soNumber": "45005031",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Customer G",
+        "customerId": "C-4005",
+        "division": "MMP",
+        "material": "MAT-7715",
+        "description": "Grinding Ball Charge",
+        "orderQty": 17265,
+        "openQty": 0,
+        "totalPrice": 576305.7,
+        "deliveryDate": "2026-04-05",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005033/030/1",
+        "soNumber": "45005033",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "Siemens Energy",
+        "customerId": "C-2001",
+        "division": "MMP",
+        "material": "MAT-5015",
+        "description": "Bevel Gear",
+        "orderQty": 10,
+        "openQty": 0,
+        "totalPrice": 275763.3,
+        "deliveryDate": "2026-04-01",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005038/040/1",
+        "soNumber": "45005038",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "MPP Industries",
+        "customerId": "C-1001",
+        "division": "MMP",
+        "material": "MAT-7187",
+        "description": "Mill Liner Set",
+        "orderQty": 120,
+        "openQty": 0,
+        "totalPrice": 1573118.4,
+        "deliveryDate": "2026-04-01",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005047/020/1",
+        "soNumber": "45005047",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Tata Steel Limited",
+        "customerId": "C-1002",
+        "division": "MMP",
+        "material": "MAT-3312",
+        "description": "Insulated Panel V2",
+        "orderQty": 520,
+        "openQty": 0,
+        "totalPrice": 181828.4,
+        "deliveryDate": "2026-04-05",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005052/040/1",
+        "soNumber": "45005052",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Siemens Energy",
+        "customerId": "C-2001",
+        "division": "MMP",
+        "material": "MAT-2319",
+        "description": "Steel Platform",
+        "orderQty": 30,
+        "openQty": 0,
+        "totalPrice": 409932.9,
+        "deliveryDate": "2026-04-04",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005056/030/1",
+        "soNumber": "45005056",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "BHEL",
+        "customerId": "C-4006",
+        "division": "MMP",
+        "material": "MAT-7753",
+        "description": "Fabricated Duct",
+        "orderQty": 675,
+        "openQty": 0,
+        "totalPrice": 498946.5,
+        "deliveryDate": "2026-04-05",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005058/030/1",
+        "soNumber": "45005058",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "JSW Steel",
+        "customerId": "C-1003",
+        "division": "MMP",
+        "material": "MAT-6599",
+        "description": "Mill Liner Set",
+        "orderQty": 125,
+        "openQty": 0,
+        "totalPrice": 224500.0,
+        "deliveryDate": "2026-04-02",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005066/030/1",
+        "soNumber": "45005066",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "L&T Power",
+        "customerId": "C-4003",
+        "division": "MMP",
+        "material": "MAT-6208",
+        "description": "Chute Liner Plate",
+        "orderQty": 400,
+        "openQty": 0,
+        "totalPrice": 426376.0,
+        "deliveryDate": "2026-04-06",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005072/030/1",
+        "soNumber": "45005072",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "MPP Industries",
+        "customerId": "C-1001",
+        "division": "MMP",
+        "material": "MAT-4132",
+        "description": "Pressure Vessel Shell",
+        "orderQty": 10,
+        "openQty": 0,
+        "totalPrice": 82226.4,
+        "deliveryDate": "2026-04-07",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005074/020/1",
+        "soNumber": "45005074",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Customer E",
+        "customerId": "C-1007",
+        "division": "MMP",
+        "material": "MAT-7743",
+        "description": "Fabricated Duct",
+        "orderQty": 650,
+        "openQty": 0,
+        "totalPrice": 1605818.5,
+        "deliveryDate": "2026-04-01",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W1",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005076/020/1",
+        "soNumber": "45005076",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Alstom",
+        "customerId": "C-2005",
+        "division": "MMP",
+        "material": "MAT-6498",
+        "description": "Helical Gear Set",
+        "orderQty": 10,
+        "openQty": 0,
+        "totalPrice": 479431.9,
+        "deliveryDate": "2026-04-13",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005083/040/1",
+        "soNumber": "45005083",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Tata Steel Limited",
+        "customerId": "C-1002",
+        "division": "MMP",
+        "material": "MAT-7229",
+        "description": "Crusher Wear Plate",
+        "orderQty": 205,
+        "openQty": 0,
+        "totalPrice": 1046988.3,
+        "deliveryDate": "2026-04-12",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005090/030/1",
+        "soNumber": "45005090",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "Toshiba",
+        "customerId": "C-2006",
+        "division": "MMP",
+        "material": "MAT-2068",
+        "description": "Pinion Shaft",
+        "orderQty": 65,
+        "openQty": 0,
+        "totalPrice": 445929.9,
+        "deliveryDate": "2026-04-14",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005099/010/1",
+        "soNumber": "45005099",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "ISS Global Ltd",
+        "customerId": "C-3001",
+        "division": "MMP",
+        "material": "MAT-6677",
+        "description": "Bevel Gear",
+        "orderQty": 80,
+        "openQty": 0,
+        "totalPrice": 488782.4,
+        "deliveryDate": "2026-04-13",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005100/010/1",
+        "soNumber": "45005100",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "ISS Global Ltd",
+        "customerId": "C-3001",
+        "division": "MMP",
+        "material": "MAT-8228",
+        "description": "Pinion Shaft",
+        "orderQty": 20,
+        "openQty": 0,
+        "totalPrice": 336258.4,
+        "deliveryDate": "2026-04-10",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005108/010/1",
+        "soNumber": "45005108",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Vedanta",
+        "customerId": "C-1005",
+        "division": "MMP",
+        "material": "MAT-6847",
+        "description": "Support Frame",
+        "orderQty": 160,
+        "openQty": 0,
+        "totalPrice": 445528.0,
+        "deliveryDate": "2026-04-10",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005117/040/1",
+        "soNumber": "45005117",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Toshiba",
+        "customerId": "C-2006",
+        "division": "MMP",
+        "material": "MAT-8234",
+        "description": "Structural Beam S1",
+        "orderQty": 1420,
+        "openQty": 0,
+        "totalPrice": 511512.4,
+        "deliveryDate": "2026-04-09",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005122/010/1",
+        "soNumber": "45005122",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Alstom",
+        "customerId": "C-2005",
+        "division": "MMP",
+        "material": "MAT-2922",
+        "description": "Helical Gear Set",
+        "orderQty": 5,
+        "openQty": 0,
+        "totalPrice": 309839.35,
+        "deliveryDate": "2026-04-13",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005123/020/1",
+        "soNumber": "45005123",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "BHEL",
+        "customerId": "C-4006",
+        "division": "MMP",
+        "material": "MAT-5112",
+        "description": "Standard Joint P4",
+        "orderQty": 1485,
+        "openQty": 0,
+        "totalPrice": 1275941.7,
+        "deliveryDate": "2026-04-09",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005129/020/1",
+        "soNumber": "45005129",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Siemens Energy",
+        "customerId": "C-2001",
+        "division": "MMP",
+        "material": "MAT-5750",
+        "description": "Helical Gear Set",
+        "orderQty": 10,
+        "openQty": 0,
+        "totalPrice": 1182004.2,
+        "deliveryDate": "2026-04-09",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005132/010/1",
+        "soNumber": "45005132",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Doosan",
+        "customerId": "C-2004",
+        "division": "MMP",
+        "material": "MAT-1084",
+        "description": "Structural Beam S1",
+        "orderQty": 660,
+        "openQty": 0,
+        "totalPrice": 370042.2,
+        "deliveryDate": "2026-04-11",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005133/010/1",
+        "soNumber": "45005133",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "L&T Ltd (Power)",
+        "customerId": "C-4002",
+        "division": "MMP",
+        "material": "MAT-6604",
+        "description": "Support Frame",
+        "orderQty": 120,
+        "openQty": 0,
+        "totalPrice": 319621.2,
+        "deliveryDate": "2026-04-14",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005139/030/1",
+        "soNumber": "45005139",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "MPP Industries",
+        "customerId": "C-1001",
+        "division": "MMP",
+        "material": "MAT-3887",
+        "description": "Grinding Ball Charge",
+        "orderQty": 15165,
+        "openQty": 0,
+        "totalPrice": 488313.0,
+        "deliveryDate": "2026-04-13",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W2",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005145/040/1",
+        "soNumber": "45005145",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Siemens Energy",
+        "customerId": "C-2001",
+        "division": "MMP",
+        "material": "MAT-9630",
+        "description": "Helical Gear Set",
+        "orderQty": 15,
+        "openQty": 0,
+        "totalPrice": 993024.9,
+        "deliveryDate": "2026-04-17",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005146/040/1",
+        "soNumber": "45005146",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Siemens",
+        "customerId": "C-2002",
+        "division": "MMP",
+        "material": "MAT-7485",
+        "description": "Gear Coupling",
+        "orderQty": 135,
+        "openQty": 0,
+        "totalPrice": 989186.85,
+        "deliveryDate": "2026-04-17",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005155/030/1",
+        "soNumber": "45005155",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "L&T Power",
+        "customerId": "C-4003",
+        "division": "MMP",
+        "material": "MAT-7876",
+        "description": "Grinding Ball Charge",
+        "orderQty": 9175,
+        "openQty": 0,
+        "totalPrice": 382597.5,
+        "deliveryDate": "2026-04-17",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005163/020/1",
+        "soNumber": "45005163",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "ISS Global Ltd",
+        "customerId": "C-3001",
+        "division": "MMP",
+        "material": "MAT-7037",
+        "description": "Helical Gear Set",
+        "orderQty": 35,
+        "openQty": 0,
+        "totalPrice": 820036.7,
+        "deliveryDate": "2026-04-16",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005168/020/1",
+        "soNumber": "45005168",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Toshiba JSW",
+        "customerId": "C-3004",
+        "division": "MMP",
+        "material": "MAT-8806",
+        "description": "Planetary Gearbox",
+        "orderQty": 5,
+        "openQty": 0,
+        "totalPrice": 610129.7,
+        "deliveryDate": "2026-04-21",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005177/040/1",
+        "soNumber": "45005177",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "L&T Ltd (Power)",
+        "customerId": "C-4002",
+        "division": "MMP",
+        "material": "MAT-4688",
+        "description": "Grinding Ball Charge",
+        "orderQty": 11640,
+        "openQty": 0,
+        "totalPrice": 3732831.6,
+        "deliveryDate": "2026-04-16",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005181/030/1",
+        "soNumber": "45005181",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "Alstom",
+        "customerId": "C-2005",
+        "division": "MMP",
+        "material": "MAT-4666",
+        "description": "Planetary Gearbox",
+        "orderQty": 5,
+        "openQty": 0,
+        "totalPrice": 330666.3,
+        "deliveryDate": "2026-04-21",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005187/020/1",
+        "soNumber": "45005187",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "Customer G",
+        "customerId": "C-4005",
+        "division": "MMP",
+        "material": "MAT-3270",
+        "description": "Support Frame",
+        "orderQty": 175,
+        "openQty": 0,
+        "totalPrice": 532752.5,
+        "deliveryDate": "2026-04-20",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005194/010/1",
+        "soNumber": "45005194",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "TMEIC India",
+        "customerId": "C-3002",
+        "division": "MMP",
+        "material": "MAT-2923",
+        "description": "Structural Beam S1",
+        "orderQty": 985,
+        "openQty": 0,
+        "totalPrice": 379323.5,
+        "deliveryDate": "2026-04-15",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W3",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005199/010/1",
+        "soNumber": "45005199",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Sterling & Wilson",
+        "customerId": "C-1006",
+        "division": "MMP",
+        "material": "MAT-1506",
+        "description": "Grinding Ball Charge",
+        "orderQty": 16360,
+        "openQty": 0,
+        "totalPrice": 463642.4,
+        "deliveryDate": "2026-04-23",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005203/040/1",
+        "soNumber": "45005203",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "GE Power",
+        "customerId": "C-2003",
+        "division": "MMP",
+        "material": "MAT-6606",
+        "description": "Bevel Gear",
+        "orderQty": 45,
+        "openQty": 0,
+        "totalPrice": 736353.45,
+        "deliveryDate": "2026-04-22",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005209/030/1",
+        "soNumber": "45005209",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "NMDC Limited",
+        "customerId": "C-1004",
+        "division": "MMP",
+        "material": "MAT-6921",
+        "description": "Standard Joint P4",
+        "orderQty": 4140,
+        "openQty": 0,
+        "totalPrice": 579724.2,
+        "deliveryDate": "2026-04-24",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005217/020/1",
+        "soNumber": "45005217",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "NMDC Limited",
+        "customerId": "C-1004",
+        "division": "MMP",
+        "material": "MAT-1911",
+        "description": "Insulated Panel V2",
+        "orderQty": 920,
+        "openQty": 0,
+        "totalPrice": 415876.8,
+        "deliveryDate": "2026-04-27",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005225/030/1",
+        "soNumber": "45005225",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "Tata Steel Limited",
+        "customerId": "C-1002",
+        "division": "MMP",
+        "material": "MAT-9805",
+        "description": "Fabricated Duct",
+        "orderQty": 390,
+        "openQty": 0,
+        "totalPrice": 394297.8,
+        "deliveryDate": "2026-04-22",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005226/040/1",
+        "soNumber": "45005226",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Customer E",
+        "customerId": "C-1007",
+        "division": "MMP",
+        "material": "MAT-6633",
+        "description": "Chute Liner Plate",
+        "orderQty": 400,
+        "openQty": 0,
+        "totalPrice": 602592.0,
+        "deliveryDate": "2026-04-24",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005230/020/1",
+        "soNumber": "45005230",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "MPP Industries",
+        "customerId": "C-1001",
+        "division": "MMP",
+        "material": "MAT-1452",
+        "description": "Grinding Ball Charge",
+        "orderQty": 4725,
+        "openQty": 0,
+        "totalPrice": 548997.75,
+        "deliveryDate": "2026-04-27",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005238/040/1",
+        "soNumber": "45005238",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Toshiba",
+        "customerId": "C-2006",
+        "division": "MMP",
+        "material": "MAT-7355",
+        "description": "Gear Coupling",
+        "orderQty": 120,
+        "openQty": 0,
+        "totalPrice": 690355.2,
+        "deliveryDate": "2026-04-27",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005240/030/1",
+        "soNumber": "45005240",
+        "lineItem": "030",
+        "schLine": "1",
+        "customer": "NMDC Limited",
+        "customerId": "C-1004",
+        "division": "MMP",
+        "material": "MAT-3902",
+        "description": "Chute Liner Plate",
+        "orderQty": 385,
+        "openQty": 0,
+        "totalPrice": 270304.65,
+        "deliveryDate": "2026-04-23",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005246/040/1",
+        "soNumber": "45005246",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "Siemens Energy",
+        "customerId": "C-2001",
+        "division": "MMP",
+        "material": "MAT-1377",
+        "description": "Helical Gear Set",
+        "orderQty": 10,
+        "openQty": 0,
+        "totalPrice": 861652.1,
+        "deliveryDate": "2026-04-26",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W4",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005251/010/1",
+        "soNumber": "45005251",
+        "lineItem": "010",
+        "schLine": "1",
+        "customer": "Vedanta",
+        "customerId": "C-1005",
+        "division": "MMP",
+        "material": "MAT-6902",
+        "description": "Grinding Ball Charge",
+        "orderQty": 3680,
+        "openQty": 0,
+        "totalPrice": 109369.6,
+        "deliveryDate": "2026-05-02",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005255/020/1",
+        "soNumber": "45005255",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "JSW Steel",
+        "customerId": "C-1003",
+        "division": "MMP",
+        "material": "MAT-9891",
+        "description": "Joint Connector T1",
+        "orderQty": 2490,
+        "openQty": 0,
+        "totalPrice": 637215.9,
+        "deliveryDate": "2026-04-29",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005258/020/1",
+        "soNumber": "45005258",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "FAB Eng. Works",
+        "customerId": "C-4001",
+        "division": "MMP",
+        "material": "MAT-8738",
+        "description": "Pressure Vessel Shell",
+        "orderQty": 5,
+        "openQty": 0,
+        "totalPrice": 424988.65,
+        "deliveryDate": "2026-05-03",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005261/020/1",
+        "soNumber": "45005261",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "NMDC Limited",
+        "customerId": "C-1004",
+        "division": "MMP",
+        "material": "MAT-8573",
+        "description": "Crusher Wear Plate",
+        "orderQty": 390,
+        "openQty": 0,
+        "totalPrice": 281603.4,
+        "deliveryDate": "2026-05-04",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005265/040/1",
+        "soNumber": "45005265",
+        "lineItem": "040",
+        "schLine": "1",
+        "customer": "L&T Ltd (Power)",
+        "customerId": "C-4002",
+        "division": "MMP",
+        "material": "MAT-1171",
+        "description": "Crusher Wear Plate",
+        "orderQty": 395,
+        "openQty": 0,
+        "totalPrice": 415105.5,
+        "deliveryDate": "2026-05-02",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      },
+      {
+        "lineId": "45005269/020/1",
+        "soNumber": "45005269",
+        "lineItem": "020",
+        "schLine": "1",
+        "customer": "TMEIC India",
+        "customerId": "C-3002",
+        "division": "MMP",
+        "material": "MAT-3843",
+        "description": "Anchor Rod S1",
+        "orderQty": 620,
+        "openQty": 0,
+        "totalPrice": 712801.6,
+        "deliveryDate": "2026-04-30",
+        "releaseStatus": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "plannedWeek": "W5",
+        "plannedMonth": "Apr 26",
+        "delayReason": "—"
+      }
+    ],
+    "currency": "INR"
+  },
+  "lines_total": 380,
+  "members": {
+    "members": [
+      {
+        "email": "boss@example.com",
+        "name": "Bo Boss",
+        "role": "management",
+        "active": true,
+        "departments": [
+          {
+            "department": "ALL",
+            "active": true
+          }
+        ],
+        "activeDepartments": [
+          "ALL"
+        ],
+        "updatedAt": "2026-11-01T09:00:00+00:00",
+        "updatedBy": "seed",
+        "version": "2026-11-01T09:00:00+00:00",
+        "managedOutside": false,
+        "isYou": true
+      },
+      {
+        "email": "outside@example.com",
+        "name": "Out Side",
+        "role": "planner",
+        "active": true,
+        "departments": [
+          {
+            "department": "MMP",
+            "active": true
+          }
+        ],
+        "activeDepartments": [
+          "MMP"
+        ],
+        "updatedAt": "2026-11-01T09:00:00+00:00",
+        "updatedBy": "seed",
+        "version": "2026-11-01T09:00:00+00:00",
+        "managedOutside": true,
+        "isYou": false
+      },
+      {
+        "email": "pat@example.com",
+        "name": "Pat Planner",
+        "role": "planner",
+        "active": true,
+        "departments": [
+          {
+            "department": "MMP",
+            "active": true
+          },
+          {
+            "department": "IGS",
+            "active": true
+          }
+        ],
+        "activeDepartments": [
+          "MMP",
+          "IGS"
+        ],
+        "updatedAt": "2026-11-01T09:00:00+00:00",
+        "updatedBy": "seed",
+        "version": "2026-11-01T09:00:00+00:00",
+        "managedOutside": false,
+        "isYou": false
+      },
+      {
+        "email": "old@example.com",
+        "name": "Olive Old",
+        "role": "planner",
+        "active": false,
+        "departments": [
+          {
+            "department": "FAB",
+            "active": false
+          }
+        ],
+        "activeDepartments": [],
+        "updatedAt": "2026-11-01T09:00:00+00:00",
+        "updatedBy": "seed",
+        "version": "2026-11-01T09:00:00+00:00",
+        "managedOutside": false,
+        "isYou": false
+      }
+    ],
+    "roles": [
+      "planner",
+      "admin",
+      "management"
+    ],
+    "departments": [
+      {
+        "id": "MMP",
+        "label": "MMP"
+      },
+      {
+        "id": "GEARS",
+        "label": "Gears"
+      },
+      {
+        "id": "MPD",
+        "label": "MPD"
+      },
+      {
+        "id": "IGS",
+        "label": "IGS"
+      },
+      {
+        "id": "FAB",
+        "label": "FAB"
+      },
+      {
+        "id": "FDR",
+        "label": "FDR"
+      },
+      {
+        "id": "TRD",
+        "label": "TRD"
+      },
+      {
+        "id": "BHT",
+        "label": "BHT"
+      },
+      {
+        "id": "PNB",
+        "label": "PNB"
+      },
+      {
+        "id": "UNC",
+        "label": "UNC"
+      },
+      {
+        "id": "DAC",
+        "label": "DAC"
+      }
+    ],
+    "syncEnabled": true
+  },
+  "frozen_plan": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "fyLabel": "FY 26-27",
+    "filters": {
+      "division": null,
+      "customer": null
+    },
+    "cards": {
+      "frozenTarget": {
+        "month": "2026-09",
+        "label": "Sep 26",
+        "frozen": true,
+        "value": 52853993.36,
+        "lines": 65
+      },
+      "pendingToDate": {
+        "value": 41899964.76,
+        "target": 259600096.21,
+        "basis": "Frozen target minus invoiced, per frozen month to date"
+      }
+    },
+    "frozenOrders": {
+      "month": "2026-09",
+      "label": "Sep 26",
+      "frozen": true,
+      "months": [
+        {
+          "month": "2026-09",
+          "label": "Sep 26"
+        },
+        {
+          "month": "2026-08",
+          "label": "Aug 26"
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul 26"
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun 26"
+        },
+        {
+          "month": "2026-05",
+          "label": "May 26"
+        },
+        {
+          "month": "2026-04",
+          "label": "Apr 26"
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar 26"
+        },
+        {
+          "month": "2026-02",
+          "label": "Feb 26"
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan 26"
+        },
+        {
+          "month": "2025-12",
+          "label": "Dec 25"
+        },
+        {
+          "month": "2025-11",
+          "label": "Nov 25"
+        },
+        {
+          "month": "2025-10",
+          "label": "Oct 25"
+        },
+        {
+          "month": "2025-09",
+          "label": "Sep 25"
+        },
+        {
+          "month": "2025-08",
+          "label": "Aug 25"
+        },
+        {
+          "month": "2025-07",
+          "label": "Jul 25"
+        },
+        {
+          "month": "2025-06",
+          "label": "Jun 25"
+        },
+        {
+          "month": "2025-05",
+          "label": "May 25"
+        },
+        {
+          "month": "2025-04",
+          "label": "Apr 25"
+        }
+      ],
+      "rows": [
+        {
+          "lineId": "45006715/040/1",
+          "salesOrder": "45006715",
+          "item": "040",
+          "scheduleLine": "1",
+          "customerId": "C-2002",
+          "customerName": "Siemens",
+          "division": "GEARS",
+          "designNo": "DSN-3379-X",
+          "repeat": "R",
+          "customerPo": "PO-46242",
+          "material": "MAT-9133",
+          "product": "Gear Coupling",
+          "qty": 85,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 3685.3,
+          "value": 313250.5,
+          "totalPrice": 313250.5,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-08-31",
+          "dispatchDate": "2026-09-02",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": -0.6,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 313250.5,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        },
+        {
+          "lineId": "45006669/030/1",
+          "salesOrder": "45006669",
+          "item": "030",
+          "scheduleLine": "1",
+          "customerId": "C-2003",
+          "customerName": "GE Power",
+          "division": "GEARS",
+          "designNo": "DSN-4107-Z",
+          "repeat": "N",
+          "customerPo": "PO-49854",
+          "material": "MAT-1073",
+          "product": "Gear Coupling",
+          "qty": 145,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 783.14,
+          "value": 113555.3,
+          "totalPrice": 113555.3,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-02",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": -0.6,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 113555.3,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        },
+        {
+          "lineId": "45006709/020/1",
+          "salesOrder": "45006709",
+          "item": "020",
+          "scheduleLine": "1",
+          "customerId": "C-4005",
+          "customerName": "Customer G",
+          "division": "MMP",
+          "designNo": "DSN-2645-E",
+          "repeat": "N",
+          "customerPo": "PO-49625",
+          "material": "MAT-6614",
+          "product": "Fabricated Duct",
+          "qty": 255,
+          "openQty": 0,
+          "unit": "Meters",
+          "unitPrice": 2555.09,
+          "value": 651547.95,
+          "totalPrice": 651547.95,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-03",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": -0.4,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "MMP",
+          "frozenValue": 651547.95,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        },
+        {
+          "lineId": "SO-4812/10/1",
+          "salesOrder": "SO-4812",
+          "item": "10",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 100,
+          "unit": "Units",
+          "unitPrice": 18400.0,
+          "value": 1840000.0,
+          "totalPrice": 1840000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": null,
+          "sapStatus": "A",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "in-production",
+          "statusLabel": "IN PRODUCTION",
+          "sapStatusLabel": "Shopfloor",
+          "remarks": "Customer changed specs",
+          "delayReason": "design-hold",
+          "delayReasonLabel": "Design hold",
+          "delayCategory": "design",
+          "delayCategoryLabel": "Design",
+          "delayRemarks": "",
+          "communicatedWeek": "W38",
+          "communicatedFy": 2026,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": false,
+          "lateByWeeks": 2.6,
+          "isDelayed": true,
+          "withinGrace": false,
+          "countedDelay": true,
+          "notCounted": null,
+          "overdue": true,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 1840000.0,
+          "statusPill": {
+            "id": "in-production",
+            "label": "IN PRODUCTION",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-4812/20/1",
+          "salesOrder": "SO-4812",
+          "item": "20",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 9600.0,
+          "value": 960000.0,
+          "totalPrice": 960000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-24",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "Steel delivery lag",
+          "delayReason": "raw-material",
+          "delayReasonLabel": "Raw material",
+          "delayCategory": "raw-material",
+          "delayCategoryLabel": "Raw Material",
+          "delayRemarks": "",
+          "communicatedWeek": "W39",
+          "communicatedFy": 2026,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 2.6,
+          "isDelayed": true,
+          "withinGrace": false,
+          "countedDelay": true,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 960000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-4812/40/1",
+          "salesOrder": "SO-4812",
+          "item": "40",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 5400.0,
+          "value": 540000.0,
+          "totalPrice": 540000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-12",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "Fasteners delayed",
+          "delayReason": "raw-material",
+          "delayReasonLabel": "Raw material",
+          "delayCategory": "raw-material",
+          "delayCategoryLabel": "Raw Material",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.9,
+          "isDelayed": true,
+          "withinGrace": true,
+          "countedDelay": false,
+          "notCounted": "Not counted (within 1 week)",
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 540000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-5300/12/1",
+          "salesOrder": "SO-5300",
+          "item": "12",
+          "scheduleLine": "1",
+          "customerId": "C-2003",
+          "customerName": "GE Power",
+          "division": "GEARS",
+          "designNo": "G-110-A",
+          "repeat": null,
+          "customerPo": "PO--5300",
+          "material": "MAT-5300",
+          "product": "Fabricated Assembly G-110-A",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 6200.0,
+          "value": 620000.0,
+          "totalPrice": 620000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-10",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": "qa-rejection",
+          "delayReasonLabel": "QA rejection",
+          "delayCategory": "qa",
+          "delayCategoryLabel": "QA",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.6,
+          "isDelayed": true,
+          "withinGrace": true,
+          "countedDelay": false,
+          "notCounted": "Not counted (within 1 week)",
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 620000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-5602/09/1",
+          "salesOrder": "SO-5602",
+          "item": "09",
+          "scheduleLine": "1",
+          "customerId": "C-1008",
+          "customerName": "Mitsubishi",
+          "division": "MMP",
+          "designNo": "M-002-K",
+          "repeat": null,
+          "customerPo": "PO--5602",
+          "material": "MAT-5602",
+          "product": "Fabricated Assembly M-002-K",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 4800.0,
+          "value": 480000.0,
+          "totalPrice": 480000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-08",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": "mitigation",
+          "delayReasonLabel": "Mitigation",
+          "delayCategory": "mitigation",
+          "delayCategoryLabel": "Mitigation",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.3,
+          "isDelayed": true,
+          "withinGrace": true,
+          "countedDelay": false,
+          "notCounted": "Not counted (within 1 week)",
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "MMP",
+          "frozenValue": 480000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        }
+      ],
+      "count": 8,
+      "missing": 0,
+      "total": {
+        "value": 5518353.75,
+        "openQty": 100,
+        "orderQty": 985,
+        "done": 43
+      }
+    },
+    "efficiency": {
+      "mode": "department",
+      "division": null,
+      "heading": "Total Efficiency Report",
+      "rows": [
+        {
+          "divisionId": "MMP",
+          "label": "MMP",
+          "planned": 233,
+          "actual": 220,
+          "efficiency": 94.4,
+          "plannedValue": 153076748.46,
+          "actualValue": 131423827.25,
+          "efficiencyValue": 85.9
+        },
+        {
+          "divisionId": "GEARS",
+          "label": "Gears",
+          "planned": 160,
+          "actual": 148,
+          "efficiency": 92.5,
+          "plannedValue": 106523347.75,
+          "actualValue": 88864426.35,
+          "efficiencyValue": 83.4
+        }
+      ],
+      "total": {
+        "label": "Total",
+        "planned": 393,
+        "actual": 368,
+        "efficiency": 93.6,
+        "plannedValue": 259600096.21,
+        "actualValue": 220288253.6,
+        "efficiencyValue": 84.9
+      },
+      "basis": "Actual = frozen lines whose SO Release Status is Ready, or already dispatched"
+    },
+    "salesBasis": "invoiced value"
+  },
+  "frozen_plan_one": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "fy": 2026,
+    "fyLabel": "FY 26-27",
+    "filters": {
+      "division": "GEARS",
+      "customer": null
+    },
+    "cards": {
+      "frozenTarget": {
+        "month": "2026-09",
+        "label": "Sep 26",
+        "frozen": true,
+        "value": 17874151.5,
+        "lines": 27
+      },
+      "pendingToDate": {
+        "value": 19987726.85,
+        "target": 106523347.75,
+        "basis": "Frozen target minus invoiced, per frozen month to date"
+      }
+    },
+    "frozenOrders": {
+      "month": "2026-09",
+      "label": "Sep 26",
+      "frozen": true,
+      "months": [
+        {
+          "month": "2026-09",
+          "label": "Sep 26"
+        },
+        {
+          "month": "2026-08",
+          "label": "Aug 26"
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul 26"
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun 26"
+        },
+        {
+          "month": "2026-05",
+          "label": "May 26"
+        },
+        {
+          "month": "2026-04",
+          "label": "Apr 26"
+        },
+        {
+          "month": "2026-03",
+          "label": "Mar 26"
+        },
+        {
+          "month": "2026-02",
+          "label": "Feb 26"
+        },
+        {
+          "month": "2026-01",
+          "label": "Jan 26"
+        },
+        {
+          "month": "2025-12",
+          "label": "Dec 25"
+        },
+        {
+          "month": "2025-11",
+          "label": "Nov 25"
+        },
+        {
+          "month": "2025-10",
+          "label": "Oct 25"
+        },
+        {
+          "month": "2025-09",
+          "label": "Sep 25"
+        },
+        {
+          "month": "2025-08",
+          "label": "Aug 25"
+        },
+        {
+          "month": "2025-07",
+          "label": "Jul 25"
+        },
+        {
+          "month": "2025-06",
+          "label": "Jun 25"
+        },
+        {
+          "month": "2025-05",
+          "label": "May 25"
+        },
+        {
+          "month": "2025-04",
+          "label": "Apr 25"
+        }
+      ],
+      "rows": [
+        {
+          "lineId": "45006715/040/1",
+          "salesOrder": "45006715",
+          "item": "040",
+          "scheduleLine": "1",
+          "customerId": "C-2002",
+          "customerName": "Siemens",
+          "division": "GEARS",
+          "designNo": "DSN-3379-X",
+          "repeat": "R",
+          "customerPo": "PO-46242",
+          "material": "MAT-9133",
+          "product": "Gear Coupling",
+          "qty": 85,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 3685.3,
+          "value": 313250.5,
+          "totalPrice": 313250.5,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-08-31",
+          "dispatchDate": "2026-09-02",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": -0.6,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 313250.5,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        },
+        {
+          "lineId": "45006669/030/1",
+          "salesOrder": "45006669",
+          "item": "030",
+          "scheduleLine": "1",
+          "customerId": "C-2003",
+          "customerName": "GE Power",
+          "division": "GEARS",
+          "designNo": "DSN-4107-Z",
+          "repeat": "N",
+          "customerPo": "PO-49854",
+          "material": "MAT-1073",
+          "product": "Gear Coupling",
+          "qty": 145,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 783.14,
+          "value": 113555.3,
+          "totalPrice": 113555.3,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-02",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": -0.6,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 113555.3,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        },
+        {
+          "lineId": "SO-4812/10/1",
+          "salesOrder": "SO-4812",
+          "item": "10",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 100,
+          "unit": "Units",
+          "unitPrice": 18400.0,
+          "value": 1840000.0,
+          "totalPrice": 1840000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": null,
+          "sapStatus": "A",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "in-production",
+          "statusLabel": "IN PRODUCTION",
+          "sapStatusLabel": "Shopfloor",
+          "remarks": "Customer changed specs",
+          "delayReason": "design-hold",
+          "delayReasonLabel": "Design hold",
+          "delayCategory": "design",
+          "delayCategoryLabel": "Design",
+          "delayRemarks": "",
+          "communicatedWeek": "W38",
+          "communicatedFy": 2026,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": false,
+          "lateByWeeks": 2.6,
+          "isDelayed": true,
+          "withinGrace": false,
+          "countedDelay": true,
+          "notCounted": null,
+          "overdue": true,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 1840000.0,
+          "statusPill": {
+            "id": "in-production",
+            "label": "IN PRODUCTION",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-4812/20/1",
+          "salesOrder": "SO-4812",
+          "item": "20",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 9600.0,
+          "value": 960000.0,
+          "totalPrice": 960000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-24",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "Steel delivery lag",
+          "delayReason": "raw-material",
+          "delayReasonLabel": "Raw material",
+          "delayCategory": "raw-material",
+          "delayCategoryLabel": "Raw Material",
+          "delayRemarks": "",
+          "communicatedWeek": "W39",
+          "communicatedFy": 2026,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 2.6,
+          "isDelayed": true,
+          "withinGrace": false,
+          "countedDelay": true,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 960000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-4812/40/1",
+          "salesOrder": "SO-4812",
+          "item": "40",
+          "scheduleLine": "1",
+          "customerId": "C-2001",
+          "customerName": "Siemens Energy",
+          "division": "GEARS",
+          "designNo": "D-882-X9",
+          "repeat": null,
+          "customerPo": "PO--4812",
+          "material": "MAT-4812",
+          "product": "Fabricated Assembly D-882-X9",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 5400.0,
+          "value": 540000.0,
+          "totalPrice": 540000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-12",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "Fasteners delayed",
+          "delayReason": "raw-material",
+          "delayReasonLabel": "Raw material",
+          "delayCategory": "raw-material",
+          "delayCategoryLabel": "Raw Material",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.9,
+          "isDelayed": true,
+          "withinGrace": true,
+          "countedDelay": false,
+          "notCounted": "Not counted (within 1 week)",
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 540000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-5300/12/1",
+          "salesOrder": "SO-5300",
+          "item": "12",
+          "scheduleLine": "1",
+          "customerId": "C-2003",
+          "customerName": "GE Power",
+          "division": "GEARS",
+          "designNo": "G-110-A",
+          "repeat": null,
+          "customerPo": "PO--5300",
+          "material": "MAT-5300",
+          "product": "Fabricated Assembly G-110-A",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 6200.0,
+          "value": 620000.0,
+          "totalPrice": 620000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-10",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": "qa-rejection",
+          "delayReasonLabel": "QA rejection",
+          "delayCategory": "qa",
+          "delayCategoryLabel": "QA",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.6,
+          "isDelayed": true,
+          "withinGrace": true,
+          "countedDelay": false,
+          "notCounted": "Not counted (within 1 week)",
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 620000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "SO-5900/01/1",
+          "salesOrder": "SO-5900",
+          "item": "01",
+          "scheduleLine": "1",
+          "customerId": "C-2003",
+          "customerName": "GE Power",
+          "division": "GEARS",
+          "designNo": "G-220-B",
+          "repeat": null,
+          "customerPo": "PO--5900",
+          "material": "MAT-5900",
+          "product": "Fabricated Assembly G-220-B",
+          "qty": 100,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 8900.0,
+          "value": 890000.0,
+          "totalPrice": 890000.0,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-01",
+          "dispatchDate": "2026-09-22",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": "raw-material",
+          "delayReasonLabel": "Raw material",
+          "delayCategory": "raw-material",
+          "delayCategoryLabel": "Raw Material",
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 2.3,
+          "isDelayed": true,
+          "withinGrace": false,
+          "countedDelay": true,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 890000.0,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": false
+        },
+        {
+          "lineId": "45006711/030/1",
+          "salesOrder": "45006711",
+          "item": "030",
+          "scheduleLine": "1",
+          "customerId": "C-3003",
+          "customerName": "Customer F",
+          "division": "GEARS",
+          "designNo": "DSN-1821-E",
+          "repeat": "R",
+          "customerPo": "PO-49395",
+          "material": "MAT-5715",
+          "product": "Planetary Gearbox",
+          "qty": 5,
+          "openQty": 0,
+          "unit": "Units",
+          "unitPrice": 75516.81,
+          "value": 377584.05,
+          "totalPrice": 377584.05,
+          "currency": "INR",
+          "customerDeliveryDate": "2026-09-04",
+          "dispatchDate": "2026-09-06",
+          "sapStatus": "C",
+          "plannedFy": 2026,
+          "plannedWeek": 36,
+          "plannedWeekLabel": "W36",
+          "notPlanned": false,
+          "plannedWeekDisplay": "W36 2026",
+          "customerDeliveryWeekDisplay": "W36 2026",
+          "plannedWeekStart": "2026-08-31",
+          "plannedWeekEnd": "2026-09-06",
+          "plannedMonth": "2026-09",
+          "status": "dispatched",
+          "statusLabel": "DISPATCHED",
+          "sapStatusLabel": "Shipped",
+          "remarks": "",
+          "delayReason": null,
+          "delayReasonLabel": null,
+          "delayCategory": null,
+          "delayCategoryLabel": null,
+          "delayRemarks": "",
+          "communicatedWeek": null,
+          "communicatedFy": null,
+          "version": 0,
+          "updatedBy": null,
+          "updatedAt": null,
+          "dispatched": true,
+          "lateByWeeks": 0.0,
+          "isDelayed": false,
+          "withinGrace": false,
+          "countedDelay": false,
+          "notCounted": null,
+          "overdue": false,
+          "locked": true,
+          "customerSlipWeeks": 0,
+          "unavailableFields": [],
+          "divisionLabel": "Gears",
+          "frozenValue": 377584.05,
+          "statusPill": {
+            "id": "dispatched",
+            "label": "DISPATCHED",
+            "tone": "green"
+          },
+          "doneInWeek": true
+        }
+      ],
+      "count": 8,
+      "missing": 0,
+      "total": {
+        "value": 5654389.85,
+        "openQty": 100,
+        "orderQty": 735,
+        "done": 14
+      }
+    },
+    "efficiency": {
+      "mode": "month",
+      "division": "GEARS",
+      "heading": "Monthly efficiency — Gears",
+      "rows": [
+        {
+          "month": "2026-04",
+          "label": "Apr 26",
+          "state": "frozen",
+          "planned": 28,
+          "actual": 28,
+          "efficiency": 100.0,
+          "plannedValue": 15224253.7,
+          "actualValue": 15224253.7,
+          "efficiencyValue": 100.0
+        },
+        {
+          "month": "2026-05",
+          "label": "May 26",
+          "state": "frozen",
+          "planned": 25,
+          "actual": 25,
+          "efficiency": 100.0,
+          "plannedValue": 11797735.05,
+          "actualValue": 11797735.05,
+          "efficiencyValue": 100.0
+        },
+        {
+          "month": "2026-06",
+          "label": "Jun 26",
+          "state": "frozen",
+          "planned": 24,
+          "actual": 24,
+          "efficiency": 100.0,
+          "plannedValue": 13346799.65,
+          "actualValue": 13346799.65,
+          "efficiencyValue": 100.0
+        },
+        {
+          "month": "2026-07",
+          "label": "Jul 26",
+          "state": "frozen",
+          "planned": 28,
+          "actual": 22,
+          "efficiency": 78.6,
+          "plannedValue": 28105786.0,
+          "actualValue": 17877609.6,
+          "efficiencyValue": 63.6
+        },
+        {
+          "month": "2026-08",
+          "label": "Aug 26",
+          "state": "frozen",
+          "planned": 28,
+          "actual": 24,
+          "efficiency": 85.7,
+          "plannedValue": 20174621.85,
+          "actualValue": 15903876.85,
+          "efficiencyValue": 78.8
+        },
+        {
+          "month": "2026-09",
+          "label": "Sep 26",
+          "state": "frozen",
+          "planned": 27,
+          "actual": 25,
+          "efficiency": 92.6,
+          "plannedValue": 17874151.5,
+          "actualValue": 14714151.5,
+          "efficiencyValue": 82.3
+        },
+        {
+          "month": "2026-10",
+          "label": "Oct 26",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        },
+        {
+          "month": "2026-11",
+          "label": "Nov 26",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        },
+        {
+          "month": "2026-12",
+          "label": "Dec 26",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        },
+        {
+          "month": "2027-01",
+          "label": "Jan 27",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        },
+        {
+          "month": "2027-02",
+          "label": "Feb 27",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        },
+        {
+          "month": "2027-03",
+          "label": "Mar 27",
+          "state": "future",
+          "planned": null,
+          "actual": null,
+          "efficiency": null,
+          "plannedValue": null,
+          "actualValue": null,
+          "efficiencyValue": null
+        }
+      ],
+      "total": {
+        "label": "Total",
+        "planned": 160,
+        "actual": 148,
+        "efficiency": 92.5,
+        "plannedValue": 106523347.75,
+        "actualValue": 88864426.35,
+        "efficiencyValue": 83.4
+      },
+      "basis": "Actual = frozen lines whose SO Release Status is Ready, or already dispatched"
+    },
+    "salesBasis": "invoiced value"
+  },
+  "sales_planning": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "month": "2026-09",
+    "label": "September 2026",
+    "rows": [
+      {
+        "lineId": "45006715/040/1",
+        "salesOrder": "45006715",
+        "item": "040",
+        "scheduleLine": "1",
+        "customerId": "C-2002",
+        "customerName": "Siemens",
+        "division": "GEARS",
+        "designNo": "DSN-3379-X",
+        "repeat": "R",
+        "customerPo": "PO-46242",
+        "material": "MAT-9133",
+        "product": "Gear Coupling",
+        "qty": 85,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 3685.3,
+        "value": 313250.5,
+        "totalPrice": 313250.5,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-08-31",
+        "dispatchDate": "2026-09-02",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "",
+        "delayReason": null,
+        "delayReasonLabel": null,
+        "delayCategory": null,
+        "delayCategoryLabel": null,
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": -0.6,
+        "isDelayed": false,
+        "withinGrace": false,
+        "countedDelay": false,
+        "notCounted": null,
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 313250.5,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "45006669/030/1",
+        "salesOrder": "45006669",
+        "item": "030",
+        "scheduleLine": "1",
+        "customerId": "C-2003",
+        "customerName": "GE Power",
+        "division": "GEARS",
+        "designNo": "DSN-4107-Z",
+        "repeat": "N",
+        "customerPo": "PO-49854",
+        "material": "MAT-1073",
+        "product": "Gear Coupling",
+        "qty": 145,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 783.14,
+        "value": 113555.3,
+        "totalPrice": 113555.3,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-02",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "",
+        "delayReason": null,
+        "delayReasonLabel": null,
+        "delayCategory": null,
+        "delayCategoryLabel": null,
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": -0.6,
+        "isDelayed": false,
+        "withinGrace": false,
+        "countedDelay": false,
+        "notCounted": null,
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 113555.3,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "45006709/020/1",
+        "salesOrder": "45006709",
+        "item": "020",
+        "scheduleLine": "1",
+        "customerId": "C-4005",
+        "customerName": "Customer G",
+        "division": "MMP",
+        "designNo": "DSN-2645-E",
+        "repeat": "N",
+        "customerPo": "PO-49625",
+        "material": "MAT-6614",
+        "product": "Fabricated Duct",
+        "qty": 255,
+        "openQty": 0,
+        "unit": "Meters",
+        "unitPrice": 2555.09,
+        "value": 651547.95,
+        "totalPrice": 651547.95,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-03",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "",
+        "delayReason": null,
+        "delayReasonLabel": null,
+        "delayCategory": null,
+        "delayCategoryLabel": null,
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": -0.4,
+        "isDelayed": false,
+        "withinGrace": false,
+        "countedDelay": false,
+        "notCounted": null,
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "MMP",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 651547.95,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "SO-4812/10/1",
+        "salesOrder": "SO-4812",
+        "item": "10",
+        "scheduleLine": "1",
+        "customerId": "C-2001",
+        "customerName": "Siemens Energy",
+        "division": "GEARS",
+        "designNo": "D-882-X9",
+        "repeat": null,
+        "customerPo": "PO--4812",
+        "material": "MAT-4812",
+        "product": "Fabricated Assembly D-882-X9",
+        "qty": 100,
+        "openQty": 100,
+        "unit": "Units",
+        "unitPrice": 18400.0,
+        "value": 1840000.0,
+        "totalPrice": 1840000.0,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": null,
+        "sapStatus": "A",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "in-production",
+        "statusLabel": "IN PRODUCTION",
+        "sapStatusLabel": "Shopfloor",
+        "remarks": "Customer changed specs",
+        "delayReason": "design-hold",
+        "delayReasonLabel": "Design hold",
+        "delayCategory": "design",
+        "delayCategoryLabel": "Design",
+        "delayRemarks": "",
+        "communicatedWeek": "W38",
+        "communicatedFy": 2026,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": false,
+        "lateByWeeks": 2.6,
+        "isDelayed": true,
+        "withinGrace": false,
+        "countedDelay": true,
+        "notCounted": null,
+        "overdue": true,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "in-production",
+          "label": "IN PRODUCTION",
+          "tone": "green"
+        },
+        "done": false,
+        "pendingValue": 1840000.0,
+        "soldValue": 0.0
+      },
+      {
+        "lineId": "SO-4812/20/1",
+        "salesOrder": "SO-4812",
+        "item": "20",
+        "scheduleLine": "1",
+        "customerId": "C-2001",
+        "customerName": "Siemens Energy",
+        "division": "GEARS",
+        "designNo": "D-882-X9",
+        "repeat": null,
+        "customerPo": "PO--4812",
+        "material": "MAT-4812",
+        "product": "Fabricated Assembly D-882-X9",
+        "qty": 100,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 9600.0,
+        "value": 960000.0,
+        "totalPrice": 960000.0,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-24",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "Steel delivery lag",
+        "delayReason": "raw-material",
+        "delayReasonLabel": "Raw material",
+        "delayCategory": "raw-material",
+        "delayCategoryLabel": "Raw Material",
+        "delayRemarks": "",
+        "communicatedWeek": "W39",
+        "communicatedFy": 2026,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": 2.6,
+        "isDelayed": true,
+        "withinGrace": false,
+        "countedDelay": true,
+        "notCounted": null,
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 960000.0,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "SO-4812/40/1",
+        "salesOrder": "SO-4812",
+        "item": "40",
+        "scheduleLine": "1",
+        "customerId": "C-2001",
+        "customerName": "Siemens Energy",
+        "division": "GEARS",
+        "designNo": "D-882-X9",
+        "repeat": null,
+        "customerPo": "PO--4812",
+        "material": "MAT-4812",
+        "product": "Fabricated Assembly D-882-X9",
+        "qty": 100,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 5400.0,
+        "value": 540000.0,
+        "totalPrice": 540000.0,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-12",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "Fasteners delayed",
+        "delayReason": "raw-material",
+        "delayReasonLabel": "Raw material",
+        "delayCategory": "raw-material",
+        "delayCategoryLabel": "Raw Material",
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": 0.9,
+        "isDelayed": true,
+        "withinGrace": true,
+        "countedDelay": false,
+        "notCounted": "Not counted (within 1 week)",
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 540000.0,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "SO-5300/12/1",
+        "salesOrder": "SO-5300",
+        "item": "12",
+        "scheduleLine": "1",
+        "customerId": "C-2003",
+        "customerName": "GE Power",
+        "division": "GEARS",
+        "designNo": "G-110-A",
+        "repeat": null,
+        "customerPo": "PO--5300",
+        "material": "MAT-5300",
+        "product": "Fabricated Assembly G-110-A",
+        "qty": 100,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 6200.0,
+        "value": 620000.0,
+        "totalPrice": 620000.0,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-10",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "",
+        "delayReason": "qa-rejection",
+        "delayReasonLabel": "QA rejection",
+        "delayCategory": "qa",
+        "delayCategoryLabel": "QA",
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": 0.6,
+        "isDelayed": true,
+        "withinGrace": true,
+        "countedDelay": false,
+        "notCounted": "Not counted (within 1 week)",
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "Gears",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 620000.0,
+        "pendingValue": 0
+      },
+      {
+        "lineId": "SO-5602/09/1",
+        "salesOrder": "SO-5602",
+        "item": "09",
+        "scheduleLine": "1",
+        "customerId": "C-1008",
+        "customerName": "Mitsubishi",
+        "division": "MMP",
+        "designNo": "M-002-K",
+        "repeat": null,
+        "customerPo": "PO--5602",
+        "material": "MAT-5602",
+        "product": "Fabricated Assembly M-002-K",
+        "qty": 100,
+        "openQty": 0,
+        "unit": "Units",
+        "unitPrice": 4800.0,
+        "value": 480000.0,
+        "totalPrice": 480000.0,
+        "currency": "INR",
+        "customerDeliveryDate": "2026-09-01",
+        "dispatchDate": "2026-09-08",
+        "sapStatus": "C",
+        "plannedFy": 2026,
+        "plannedWeek": 36,
+        "plannedWeekLabel": "W36",
+        "notPlanned": false,
+        "plannedWeekDisplay": "W36 2026",
+        "customerDeliveryWeekDisplay": "W36 2026",
+        "plannedWeekStart": "2026-08-31",
+        "plannedWeekEnd": "2026-09-06",
+        "plannedMonth": "2026-09",
+        "status": "dispatched",
+        "statusLabel": "DISPATCHED",
+        "sapStatusLabel": "Shipped",
+        "remarks": "",
+        "delayReason": "mitigation",
+        "delayReasonLabel": "Mitigation",
+        "delayCategory": "mitigation",
+        "delayCategoryLabel": "Mitigation",
+        "delayRemarks": "",
+        "communicatedWeek": null,
+        "communicatedFy": null,
+        "version": 0,
+        "updatedBy": null,
+        "updatedAt": null,
+        "dispatched": true,
+        "lateByWeeks": 0.3,
+        "isDelayed": true,
+        "withinGrace": true,
+        "countedDelay": false,
+        "notCounted": "Not counted (within 1 week)",
+        "overdue": false,
+        "locked": true,
+        "customerSlipWeeks": 0,
+        "unavailableFields": [],
+        "divisionLabel": "MMP",
+        "statusPill": {
+          "id": "dispatched",
+          "label": "DISPATCHED",
+          "tone": "green"
+        },
+        "done": true,
+        "soldValue": 480000.0,
+        "pendingValue": 0
+      }
+    ],
+    "count": 8,
+    "total": {
+      "value": 5518353.75,
+      "openQty": 100,
+      "orderQty": 985,
+      "sold": 3678353.75,
+      "pending": 1840000.0
+    },
+    "monthOptions": [
+      {
+        "month": "2026-06",
+        "label": "June 2026"
+      },
+      {
+        "month": "2026-07",
+        "label": "July 2026"
+      },
+      {
+        "month": "2026-08",
+        "label": "August 2026"
+      },
+      {
+        "month": "2026-09",
+        "label": "September 2026"
+      },
+      {
+        "month": "2026-10",
+        "label": "October 2026"
+      },
+      {
+        "month": "2026-11",
+        "label": "November 2026"
+      },
+      {
+        "month": "2026-12",
+        "label": "December 2026"
+      }
+    ],
+    "months": [
+      "2026-09"
+    ],
+    "currentMonth": "2026-09"
+  },
+  "rolling": {
+    "source": "simulated",
+    "asOf": "2026-09-24",
+    "asOfPinned": true,
+    "months": [
+      {
+        "month": "2026-09",
+        "label": "SEP 26"
+      },
+      {
+        "month": "2026-10",
+        "label": "OCT 26"
+      },
+      {
+        "month": "2026-11",
+        "label": "NOV 26"
+      }
+    ],
+    "rows": [
+      {
+        "kind": "department",
+        "division": "MMP",
+        "divisionId": "MMP",
+        "label": "MMP",
+        "months": [
+          43472813.26,
+          44621041.8,
+          15602759.2
+        ],
+        "total": 103696614.26
+      },
+      {
+        "kind": "department",
+        "division": "Gears",
+        "divisionId": "GEARS",
+        "label": "Gears",
+        "months": [
+          18097266.9,
+          24226310.18,
+          12258957.9
+        ],
+        "total": 54582534.98
+      }
+    ],
+    "grandTotal": {
+      "months": [
+        61570080.16,
+        68847351.98,
+        27861717.1
+      ],
+      "total": 158279149.24
+    },
+    "divisionCount": 2,
+    "basis": "Live plan from the planning table"
+  }
+}

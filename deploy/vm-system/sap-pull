@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# /opt/vulcan/bin/sap-pull: run the SAP loader as the system user `vulcan` (DEP-008, 9 Dec 2026).
+# Settings: /etc/vulcan/vulcan.env (no secrets). The SAP password is read from Secret Manager (SAP_PASSWORD_SECRET) with
+# the VM's own service account at run time, handed to the loader in its environment only, never written to disk.
+#   sudo systemctl start vulcan-sap-pull           full pull + dashboard view rebuild (the service runs this script)
+#   sudo -u vulcan /opt/vulcan/bin/sap-pull --tables TVM1T --no-bq     a small test, nothing written
+set -euo pipefail
+set -a; . /etc/vulcan/vulcan.env; set +a
+export HOME=/var/lib/vulcan  # the loader keeps its temporary extracts in $HOME/sap_extracts
+SAP_PASSWORD="$(/opt/vulcan/.venv/bin/python - <<'PY'
+import base64, json, os, urllib.request
+md = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+token = json.load(urllib.request.urlopen(urllib.request.Request(md, headers={"Metadata-Flavor": "Google"}), timeout=10))["access_token"]
+name = f"projects/{os.environ['GCP_PROJECT']}/secrets/{os.environ['SAP_PASSWORD_SECRET']}/versions/latest"
+req = urllib.request.Request(f"https://secretmanager.googleapis.com/v1/{name}:access", headers={"Authorization": f"Bearer {token}"})
+print(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=15))["payload"]["data"]).decode(), end="")
+PY
+)"
+export SAP_PASSWORD
+cd /opt/vulcan
+exec /opt/vulcan/.venv/bin/python /opt/vulcan/vulcan_sap_raw_to_bigquery.py "$@"

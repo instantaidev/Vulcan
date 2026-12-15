@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# /opt/vulcan/bin/request-refresh: ask the refresh agent for a full pull through Pub/Sub, exactly as the dashboard's
+# "Refresh from SAP" button does; the nightly timer runs it at 10 PM IST. The request shows on the dashboard as
+# "Nightly schedule (10 PM)" and gets the agent's lock, de-duplication and retries.
+set -euo pipefail
+set -a; . /etc/vulcan/vulcan.env; set +a
+exec /opt/vulcan/.venv/bin/python - "${1:-Nightly schedule (10 PM)}" <<'PY'
+import json, os, sys
+from google.cloud import pubsub_v1
+topic = pubsub_v1.PublisherClient.topic_path(os.environ["GCP_PROJECT"], os.environ.get("SAP_REFRESH_TOPIC", "sap-refresh"))
+pid = pubsub_v1.PublisherClient().publish(topic, json.dumps({"requestedBy": sys.argv[1]}).encode()).result(timeout=60)
+print(f"refresh requested ({sys.argv[1]}): message {pid}")
+PY

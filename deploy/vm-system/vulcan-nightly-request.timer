@@ -1,0 +1,9 @@
+[Unit]
+Description=VULCAN: nightly SAP refresh request at 10:00 PM IST (the VM wakes at 9:50 PM)
+
+[Timer]
+OnCalendar=*-*-* 22:00:00 Asia/Kolkata
+Persistent=false
+
+[Install]
+WantedBy=timers.target

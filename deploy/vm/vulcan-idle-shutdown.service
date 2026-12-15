@@ -1,0 +1,6 @@
+[Unit]
+Description=Stop the SAP VM when it has been idle for an hour
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vulcan_idle_shutdown.sh

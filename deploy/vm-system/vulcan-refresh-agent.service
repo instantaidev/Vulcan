@@ -1,0 +1,23 @@
+[Unit]
+Description=VULCAN: refresh agent (Pub/Sub sap-refresh-vm -> SAP pull + dashboard view rebuild)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=vulcan
+Group=vulcan
+EnvironmentFile=/etc/vulcan/vulcan.env
+Environment=HOME=/var/lib/vulcan
+WorkingDirectory=/opt/vulcan
+ExecStart=/opt/vulcan/.venv/bin/python /opt/vulcan/vulcan_refresh_agent.py
+RuntimeDirectory=vulcan-refresh
+RuntimeDirectoryMode=0755
+Restart=always
+RestartSec=15
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/vulcan /tmp
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,107 @@
+/* VULCAN shell: layout, panels, sidebar, top bar, month strip, responsive and print (design D14). */
+.vs { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: var(--vs-sidebar-w) minmax(0, 1fr);
+  color: #fff; font-family: "Inter Variable", Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; }
+.vs *, .vs *::before, .vs *::after { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* fixed, blurred plant photo under a navy overlay */
+.vs-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0a2341; }
+.vs-bg::before { content: ""; position: absolute; inset: 0; background: url("../assets/auth/hero.jpg") center / cover no-repeat; filter: blur(14px); transform: scale(1.08); }
+.vs-bg::after { content: ""; position: absolute; inset: 0; background: rgba(6, 22, 44, 0.72); }
+.vs > :where(*:not(.vs-bg)) { position: relative; z-index: 1; } /* :where keeps this at zero specificity: the sticky sidebar and the fixed drawer must win */
+
+/* panels (blur only on three surfaces; solid navy when backdrop-filter is missing) */
+.vs-side, .vs-top, .vs-strip, .vs-content { background: var(--vs-solid); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vs-side { background: var(--vs-panel); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .vs-top { background: var(--vs-topbar); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .vs-strip { background: rgba(8, 31, 58, 0.5); }
+  .vs-content { background: transparent; }
+}
+
+/* ---- sidebar */
+.vs-side { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; border-right: 1px solid var(--vs-line); padding: 24px 12px; }
+.vs-nav { display: flex; flex-direction: column; gap: 22px; }
+.vs-logo { display: block; margin: 0 0 4px 6px; }
+.vs-nav-list { display: flex; flex-direction: column; gap: 8px; }
+.vs-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: var(--vs-nav); color: #fff; font: inherit; font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left;
+  background-color: rgba(46, 66, 134, 0.55); }
+.vs-nav-item:hover { background-color: rgba(46, 66, 134, 0.85); }
+.vs-nav-item.active, .vs-nav-item[aria-current="page"], .vs-group-head.has-active { background-color: var(--vs-nav-active); }
+.vs-nav-item:focus-visible, .vs-menu-btn:focus-visible, .vs-user-btn:focus-visible, .vs-month:focus-visible, .vs-btn-outline:focus-visible,
+.vs-bell:focus-visible, .vs-menu-item:focus-visible, .vs a:focus-visible, .vs button:focus-visible, .vs select:focus-visible, .vs input:focus-visible {
+  outline: 2px solid var(--vs-focus); outline-offset: 2px; }
+.vs-caret { margin-left: auto; }
+.vs-sub { list-style: none; margin: 6px 0 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 6px; }
+.vs-sub-item { min-height: 40px; font-size: 14px; background-color: rgba(255, 255, 255, 0.08); }
+.vs-nav-item.is-soon { opacity: 0.6; cursor: not-allowed; }
+.vs-tip-wrap { position: relative; }
+.vs-tip { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); background: #0b1220; color: #fff; padding: 4px 10px; border-radius: 6px;
+  font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.12s; z-index: 5; }
+.vs-tip-wrap:hover .vs-tip, .vs-tip-wrap:focus-within .vs-tip { opacity: 1; }
+
+/* ---- main column */
+.vs-main { min-width: 0; display: flex; flex-direction: column; }
+.vs-top { min-height: var(--vs-topbar-h); display: flex; align-items: center; gap: 16px; padding: 0 32px; border-bottom: 1px solid var(--vs-line); flex-wrap: wrap; }
+.vs-menu-btn { display: none; border: 0; background: none; color: #fff; padding: 6px; cursor: pointer; border-radius: 6px; }
+.vs-period { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vs-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #fff; }
+.vs-select-dark { height: 38px; padding: 0 28px 0 12px; border: 1px solid var(--vs-line); border-radius: 6px; background: rgba(23, 43, 77, 0.8); color: #fff; font: inherit; font-weight: 600; }
+.vs-select-dark option { color: #172b4d; }
+.vs-sep { width: 1px; height: 36px; background: var(--vs-line); }
+.vs-week { padding: 3px 10px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 4px; background: #17352c; font-size: 13px; }
+.vs-week b { color: var(--vs-gold); }
+.vs-week-range { font-size: 15px; font-weight: 500; }
+.vs-top-right { margin-left: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.vs-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.vs-pill.is-live { background: #fff; color: #14664a; }
+.vs-pill.is-sim { background: #fef3c7; color: #7a4b00; }
+.vs-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-postive); }
+.vs-bell { position: relative; color: #fff; padding: 6px; border-radius: 6px; display: inline-grid; }
+.vs-badge { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--danger-errors); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.vs-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 6px; color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; background: transparent; cursor: pointer; font-family: inherit; }
+.vs-btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+.vs-user { position: relative; }
+.vs-user-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.vs-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px; background: #fff; color: var(--vs-ink); border-radius: 8px; padding: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); z-index: 20; }
+.vs-menu p { margin: 0; }
+.vs-menu-name { font-weight: 700; font-size: 15px; }
+.vs-menu-sub { color: var(--vs-muted); font-size: 13px; margin-top: 2px !important; }
+.vs-menu-hint { color: var(--vs-muted); font-size: 12px; margin: 8px 0 10px !important; }
+.vs-menu-item { width: 100%; height: 38px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: var(--vs-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.vs-menu-item:hover { background: #f1f5f9; }
+
+/* ---- financial year and month strip */
+.vs-strip { display: flex; align-items: center; gap: 14px; padding: 8px 32px; border-bottom: 1px solid var(--vs-line); flex-wrap: wrap; min-height: 48px; }
+.vs-strip-fy { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.vs-strip .vs-select-dark { height: 32px; }
+.vs-months { display: flex; gap: 2px; flex-wrap: wrap; flex: 1; padding-left: 16px; border-left: 1px solid var(--vs-line); }
+.vs-month { min-width: 56px; height: 28px; border: 0; border-radius: 4px; background: transparent; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.vs-month:hover { background: rgba(255, 255, 255, 0.1); }
+.vs-month.is-selected { background: var(--primary); font-weight: 600; }
+.vs-lock { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #e2e8f0; }
+
+/* ---- content column */
+.vs-content { flex: 1; width: 100%; max-width: calc(var(--vs-content-max) + 64px); margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px; outline: none; }
+.vs-legacy { background: #fff; color: var(--vs-ink); border-radius: var(--vs-radius); padding: 24px; }
+.vs-legacy-title { margin: 0 0 16px; font-size: 24px; color: var(--vs-ink); }
+.vs-scrim { display: none; }
+
+/* ---- responsive: 200 px sidebar from 1024 to 1279, a drawer below 1024 */
+@media (max-width: 1279.98px) { .vs { --vs-sidebar-w: 200px; } .vs-top, .vs-strip { padding-left: 20px; padding-right: 20px; } .vs-content { padding: 24px 20px; } }
+@media (max-width: 1023.98px) {
+  .vs { grid-template-columns: minmax(0, 1fr); }
+  .vs-menu-btn { display: inline-grid; }
+  .vs-side { position: fixed; z-index: 50; left: 0; top: 0; width: min(300px, 86vw); transform: translateX(-102%); transition: transform 0.2s; background: var(--vs-solid); -webkit-backdrop-filter: none; backdrop-filter: none; visibility: hidden; }
+  .vs-side.is-open { transform: none; visibility: visible; }
+  .vs-scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.55); }
+  .vs-drawer-close { position: absolute; right: 8px; top: 8px; border: 0; background: none; color: #fff; padding: 6px; cursor: pointer; z-index: 2; }
+  .vs-top { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .vs-top-right { margin-left: 0; width: 100%; justify-content: flex-start; }
+  .vs-week-range { font-size: 13px; }
+  .vs-months { padding-left: 0; border-left: 0; flex-basis: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .vs-lock { margin-left: 0; }
+}
+@media (max-width: 639.98px) { .vs-user-name { display: none; } .vs-content { padding: 16px 12px; } .vs-legacy { padding: 14px; } }
+@media (prefers-reduced-motion: reduce) { .vs *, .vs *::before, .vs *::after { transition: none !important; animation-duration: 0.01ms !important; } }

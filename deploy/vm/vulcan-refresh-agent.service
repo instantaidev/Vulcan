@@ -1,0 +1,17 @@
+[Unit]
+Description=SAP refresh agent (Pub/Sub sap-refresh-vm -> SAP pull + dashboard view rebuild)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=touhids
+WorkingDirectory=/home/touhids/touhid_workspace/vulcan_sap_application
+ExecStart=/home/touhids/touhid_workspace/vulcan_sap_application/.venv/bin/python /home/touhids/touhid_workspace/vulcan_sap_application/vulcan_refresh_agent.py
+RuntimeDirectory=vulcan-refresh
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=VULCAN: pull SAP into BigQuery and rebuild the dashboard views
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=vulcan
+Group=vulcan
+ExecStart=/opt/vulcan/bin/sap-pull --build-views
+TimeoutStartSec=3h
+# hardening: the job can write only its own work folder
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/vulcan /tmp
+PrivateTmp=no
+NoNewPrivileges=yes

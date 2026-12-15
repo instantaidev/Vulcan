@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+venv/
+__pycache__/
+.run/
+backend/data/
+DEMO_CREDENTIALS.md
+credential.md
+deploy/cloudrun.env.yaml
+deploy/cloudrun.env.*.yaml
+!deploy/cloudrun.env.example.yaml
+# added 9 Dec 2026 (local git before the security fixes): never commit environments, secrets or data copies
+.venv/
+*.sap_env
+.env.*
+!.env.example
+*.db
+*.db-*
+backups/
+*.tar.gz
+# DEP-010 (10 Dec 2026): client documents and data dumps never go into the code package
+# (they live in ../vulcan-client-documents/ and VIECL's document store)
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.csv
+.DS_Store
+.pytest_cache/

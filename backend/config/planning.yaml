@@ -1,0 +1,146 @@
+# Planning configuration (Sales Overview, Sales Plan, Delays, Reports). Validated at startup: a mistake here
+# stops the server with a message naming the entry. See README "Planning pages".
+
+# Departments (the client's: MMP and Gears). The designs say "MPP" in one place: taken as a typo of MMP (the spreadsheet).
+divisions:
+  - {id: MMP, label: MMP}
+  - {id: GEARS, label: Gears}
+  # The client's department list of 10 Nov 2026 (BigQuery data). Each is mapped in department_map below.
+  - {id: MPD, label: MPD}
+  - {id: IGS, label: IGS}
+  - {id: FAB, label: FAB}
+  - {id: FDR, label: FDR}
+  - {id: TRD, label: TRD}
+  - {id: BHT, label: BHT, data_note: "BHT items are not sold as sales order lines in SAP, so this department has no order lines."}
+  - {id: PNB, label: PNB}
+  - {id: UNC, label: UNC}
+  - {id: DAC, label: DAC}
+  - {id: SER, label: SER}  # service orders and invoices (client, 1 Dec 2026): see material_controller_map
+
+# SAP OrganizationDivision code -> division id. The client has not told us their codes yet (open question):
+# unmapped codes are shown as the raw SAP code. Replace these when the client confirms.
+sap_division_map:
+  "00": MMP
+  "01": GEARS
+
+# Statuses a planner can set. `dispatched` is the system status of a shipped line and is not listed here.
+# tone: slate | yellow | indigo | purple | green | blue | red  (the pill also shows the label text)
+# SAP release stages (client mapping, 1 Dec 2026): see sap_release_status_map. `hidden: true` = an old id that still loads
+# (statuses saved before the change) but is no longer offered to planners.
+statuses:
+  - {id: planned, label: PLANNED, tone: slate}
+  - {id: marketing-pending, label: MARKETING PENDING, tone: yellow}
+  - {id: design-pending, label: DESIGN PENDING, tone: indigo}
+  - {id: rm-released, label: RM RELEASED, tone: yellow}
+  - {id: process-pending, label: PROCESS PENDING, tone: blue}
+  - {id: production-pending, label: PRODUCTION PENDING, tone: purple}
+  - {id: mkt-approval, label: MKT APPROVAL, tone: yellow, hidden: true}
+  - {id: design, label: DESIGN, tone: indigo, hidden: true}
+  - {id: process, label: PROCESS, tone: blue, hidden: true}
+  - {id: rm-release, label: RM RELEASE, tone: yellow, hidden: true}
+  - {id: qa-review, label: QA REVIEW, tone: purple}
+  - {id: in-production, label: IN PRODUCTION, tone: green}
+  - {id: ready, label: READY, tone: green}
+  - {id: hold, label: HOLD, tone: red}
+
+# Status -> "SAP status" column of the Delays register. Statuses not listed show their own label.
+sap_status_map:
+  in-production: Shopfloor
+  qa-review: QA Pending
+  ready: Logistics
+  dispatched: Shipped
+
+# Delay reason categories (they drive the charts and their colors) and the reasons inside them.
+delay_categories:
+  - {id: design, label: Design}
+  - {id: raw-material, label: Raw Material}
+  - {id: qa, label: QA}
+  - {id: mitigation, label: Mitigation}
+  - {id: external, label: External}
+
+delay_reasons:
+  - {id: design-hold, label: Design hold, category: design, counts_as_production_delay: true}
+  - {id: design-change, label: Design change, category: design, counts_as_production_delay: true}
+  - {id: drawing-approval, label: Drawing approval pending, category: design, counts_as_production_delay: true}
+  - {id: raw-material, label: Raw material, category: raw-material, counts_as_production_delay: true}
+  - {id: material-stock, label: Material out of stock, category: raw-material, counts_as_production_delay: true}
+  - {id: qa-rejection, label: QA rejection, category: qa, counts_as_production_delay: true}
+  - {id: qa-clearing, label: QA clearing, category: qa, counts_as_production_delay: true}
+  - {id: mitigation, label: Mitigation, category: mitigation, counts_as_production_delay: true}
+  - {id: logistics, label: Logistics, category: mitigation, counts_as_production_delay: true}
+  - {id: vehicle, label: Vehicle availability, category: mitigation, counts_as_production_delay: true}
+  - {id: documentation, label: Documentation, category: mitigation, counts_as_production_delay: true}
+  # From the spreadsheet: these are not production delays, so they are listed but never counted.
+  - {id: customer-clearance, label: Waiting for Customer clearance, category: external, counts_as_production_delay: false}
+  - {id: insufficient-customer-data, label: Insufficient data from customer, category: external, counts_as_production_delay: false}
+
+# A delay up to this many weeks is listed greyed and not counted (spreadsheet: "delay up to 1 week not to be considered").
+delay_grace_weeks: 1.0
+
+# The label of a shipped line in the designs ("complete (SL10)"). The meaning of SL10 is an open question.
+dispatch_tag_label: SL10
+
+# Extra addresses copied on the freeze and summary emails (in addition to the user who asked, and users of the division).
+# Empty (SEC-003, 9 Dec 2026): freeze emails go only to each department's owners and to management (one combined summary).
+notify_emails: []
+
+# --- BigQuery data (see README "BigQuery data") ---
+# SAP codes -> department. A line gets the department whose entry matches its MRP controller (and, when listed, its
+# SAP division). Entries must not overlap. Lines matching no entry stay in the warehouse but are not shown.
+# The client's department names are taken to be SAP MRP controller (MARC.DISPO) codes. Checked on 10 Nov 2026 (QAS):
+# MMP, IGS, FAB, TRD, PNB, UNC, DAC have order lines. Client, 17 Nov 2026: MPD is MRP controller GB1, FDR is FR1, and
+# BHT will never have sales order lines (its materials are not sold). A department without lines is reported, not an error.
+# Adding a department: add it to `divisions`, add an entry here, run backend/scripts/refresh_dashboard_views.sh.
+department_map:
+  - {department: MMP, mrp_controllers: [MMP]}
+  - {department: MPD, mrp_controllers: [GB1]}  # client, 17 Nov 2026
+  - {department: IGS, mrp_controllers: [IGS, GB2]}  # GB2: client, 1 Dec 2026
+  - {department: FAB, mrp_controllers: [FAB]}
+  - {department: FDR, mrp_controllers: [FR1]}  # client, 17 Nov 2026
+  - {department: TRD, mrp_controllers: [TRD]}
+  - {department: BHT, mrp_controllers: [BHT]}
+  - {department: PNB, mrp_controllers: [PNB]}
+  - {department: UNC, mrp_controllers: [UNC]}
+  - {department: DAC, mrp_controllers: [DAC]}
+  - {department: SER, mrp_controllers: [SER]}  # set by us for the service materials below (client, 1 Dec 2026)
+
+# Materials whose MRP controller we set ourselves, whatever SAP's material master says (MARC.DISPO is blank for them).
+# Used for both order lines and invoices. After changing it, run backend/scripts/refresh_dashboard_views.sh.
+material_controller_map:
+  SMSERVICE: SER
+  SGSERVICE: SER
+  SUSERVICE: SER
+  SPSERVICE: SER
+  SDSERVICE: SER
+  SERVICE: SER
+
+# Invoice (billing) types left out of sales (Invoiced Till Date, Sales Trend, Sales Pending): free-of-charge, captive and
+# asset invoices (client, 1 Dec 2026). The order lines still see them as billed. Rebuild the tables after changing it.
+excluded_billing_types: [ZF25, ZF26, ZF27, ZF28, ZAS1, ZAS2]
+
+# SAP release status code (the active status of the order item) -> the status a line starts with.
+# A status a planner has set always wins over this.
+# SAP release code (status profile ZORD-REE) -> status (client, WhatsApp 1 Dec 2026). A planner's saved status wins.
+sap_release_status_map: {CRTD: marketing-pending, MKT: design-pending, RM: rm-released, DGN: process-pending, PRC: production-pending}
+
+# Which value the Sales figures add up: total_basic (Total Basic Price, ZR00 x rate) or net (net value).
+sales_value_basis: total_basic
+
+# Reports (management): a month's achievement (dispatch / plan) is Exceeded at 100% or more, On Track at this percent or
+# more, Behind below it.
+achievement_on_track_percent: 95
+
+# Vulcan's own stock customers (SAP customer ids). They are left out of the Oldest Open Delays list only.
+stock_customers: ["0000010387"]  # VULCAN STOCK
+
+# The Remarks dropdown on Planning Week Update (client feedback, Nov 2026). Order is kept; the server refuses other texts.
+remark_options:
+  - Design Release Pending
+  - Process Release Pending
+  - RM Pending
+  - In Process
+  - Under Assembly
+  - Under Painting
+  - Ready
+  - Hold
+  - Under Final Inspection

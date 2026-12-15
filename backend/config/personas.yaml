@@ -1,0 +1,79 @@
+# Persona configuration: the PRODUCTION role list (FUN-002, 10 Dec 2026): the roles that work on the BigQuery data.
+# Load it into BigQuery with  python -m app.auth.cli import-personas config/personas.yaml
+# The SAP-sandbox demo roles are in personas.sandbox.yaml (in-memory store of the tests and the laptop demo only).
+# Validated against the catalog in backend/app/personas_catalog.py (view ids, tools, scope keys).
+#
+# audience       employee | management  (which side of the login selector this persona signs in under)
+# views          ordered; the first one is the home page
+# query_tool     the data tool of the persona; all views must use the data that tool serves
+# default_scope  limits the data; a user can carry their own scope that replaces it
+# assistant_text may contain {name} (the signed-in user's display name) and {scope_phrase}
+#                (for example "plant 1710", from the persona's scope or the user's own scope)
+# demo_name      only used by the demo persona picker (AUTH_MODE=demo)
+personas:
+  # ---- Department personas: the three sheets of the client's spreadsheet (Opening Sheet shown as "Sales Summary", Planning Week update, Delay).
+  # Planners see their own department. The admin (capability all-departments) sees every department, each with the
+  # same three sheets. The client's own persona list replaces these: edit this file (or use the admin API) and run
+  # import-personas.
+  - id: mmp-planner
+    role: MMP Planner
+    demo_name: Anita Desai
+    description: "Plans and tracks MMP sales order lines: opening sheet, planning week update and delays."
+    audience: employee
+    views: [opening-sheet, sales-plan, delays, settings]
+    query_tool: query_sales_plan
+    default_scope:
+      divisions: [MMP]
+    scope_label: MMP
+    capabilities: [plan-edit, delay-edit, email-reports]
+    assistant_text: "You help {name}, an MMP planner, who plans sales order lines and explains delays for {scope_phrase}."
+  - id: gears-planner
+    role: Gears Planner
+    demo_name: Vikram Shah
+    description: "Plans and tracks Gears sales order lines: opening sheet, planning week update and delays."
+    audience: employee
+    views: [opening-sheet, sales-plan, delays, settings]
+    query_tool: query_sales_plan
+    default_scope:
+      divisions: [GEARS]
+    scope_label: Gears
+    capabilities: [plan-edit, delay-edit, email-reports]
+    assistant_text: "You help {name}, a Gears planner, who plans sales order lines and explains delays for {scope_phrase}."
+  - id: department-admin
+    role: Admin
+    demo_name: Meera Kapoor
+    description: "Views every department's opening sheet, planning week update and delays. Read-only planning."
+    audience: management
+    views: [sales-plan, delays]  # 10 Dec 2026: the old management Sales Summary page is removed
+    query_tool: query_sales_plan
+    default_scope: {}
+    scope_label: All departments
+    capabilities: [all-departments, email-reports]
+    assistant_text: "You help {name}, the admin, who reviews the opening sheet, planning and delays of {scope_phrase}."
+  # Generic planner for the departments of the member directory (BigQuery table department_member). The users'
+  # departments come from the directory (their personal scope). requires_user_scope makes it fail closed:
+  # a planner with no departments sees no data.
+  - id: department-planner
+    role: Department Planner
+    description: "Plans and tracks the sales order lines of their own departments: opening sheet, planning week update and delays."
+    audience: employee
+    views: [opening-sheet, sales-plan, delays, settings]
+    query_tool: query_sales_plan
+    default_scope: {}
+    scope_label: No departments
+    requires_user_scope: true
+    capabilities: [plan-edit, delay-edit, email-reports]
+    assistant_text: "You help {name}, a department planner, who plans sales order lines and explains delays for {scope_phrase}."
+  # Management portal: every department, read-only, with the Division / Customer / period dropdowns. Members of the
+  # directory with role "management" get this persona and no personal scope.
+  - id: management
+    role: Management
+    demo_name: Anita Rao
+    description: "Reads sales, delays and reports across every department. Read-only."
+    audience: management
+    views: [plan-overview, customer-delays, settings]
+    query_tool: query_sales_plan
+    default_scope: {}
+    scope_label: All departments
+    capabilities: [all-departments, email-reports, manage-members]
+    assistant_text: "You help {name}, a member of management, who reviews sales, delays and reports across {scope_phrase}."

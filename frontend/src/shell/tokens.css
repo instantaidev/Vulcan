@@ -1,0 +1,38 @@
+/* VULCAN shell tokens: vars.css of the designs + values measured in the five Figma exports (design D14).
+   Muted text on white uses #64748b (4.8:1) instead of the designs' #89939d / #9ca3af (about 3:1). */
+.vs {
+  --gray-500-muted: #89939d;
+  --gray-300-borders: #c6cdd3;
+  --gray-200-dividers: #e2e6eb;
+  --gray-50-canvas: #f7f8fa;
+  --white-cards: #ffffff;
+  --success-postive: #25a779;
+  --success-strong: #247a57;
+  --warning-attention: rgba(255, 255, 28, 0.47);
+  --danger-errors: #d45342;
+  --danger-light-background: #fce4e1;
+  --info-links: #347cb2;
+  --disabled-inactive: #586571;
+  --primary: #2563eb;
+  --secondary: #172b4d;
+  --accent: #f2c94c;
+
+  --vs-ink: #17232d;
+  --vs-muted: #64748b;           /* text on white, 4.8:1 */
+  --vs-muted-on-dark: #cbd5e1;
+  --vs-panel: rgba(10, 35, 65, 0.65);
+  --vs-topbar: rgba(8, 31, 58, 0.65);
+  --vs-solid: #0a2341;           /* panels without backdrop-filter */
+  --vs-line: rgba(255, 255, 255, 0.12);
+  --vs-nav-active: #1e40af;
+  --vs-nav: #2e4286;
+  --vs-navy: #172b4d;
+  --vs-gold: #f2c94c;
+  --vs-risk: #c58a00;
+  --vs-focus: #93c5fd;
+  --vs-radius: 8px;
+
+  --vs-sidebar-w: 240px;
+  --vs-topbar-h: 90px;
+  --vs-content-max: 1200px;
+}

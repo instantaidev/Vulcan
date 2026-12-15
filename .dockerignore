@@ -1,0 +1,14 @@
+# Whitelist: everything is excluded unless re-included below. A new file stays out of the build until someone adds it here.
+*
+!backend/main.py
+!backend/requirements.txt
+!backend/app/**
+!backend/config/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/**
+**/__pycache__
+**/*.pyc
+**/.DS_Store

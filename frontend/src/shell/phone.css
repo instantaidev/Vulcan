@@ -1,0 +1,210 @@
+/* Phone layer shared by both portals (change mobile-friendly-dashboards). Breakpoints: phone < 640 px, tablet < 1100 px.
+   Everything that only applies to phones sits inside `@media (max-width: 639.98px)`; the desktop is not touched. */
+
+/* ---- bottom sheet (shared/Sheet.jsx), used on phones only ---------------------------------------- */
+.sheet-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, .45); }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 91; max-height: 85vh; max-height: 85dvh; display: flex; flex-direction: column;
+  background: #fff; color: #0f172a; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 40px rgba(15, 23, 42, .25);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  font-family: "Poppins", system-ui, sans-serif; font-size: 14px;
+}
+.sheet *, .sheet *::before, .sheet *::after { box-sizing: border-box; }
+.sheet-grip { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #cbd5e1; margin: 8px 0 0; flex: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px 8px; flex: none; }
+.sheet-head h2 { margin: 0; font-size: 16px; font-weight: 600; color: #082d7b; }
+.sheet-close { width: 40px; height: 40px; border: 0; background: #f1f5f9; border-radius: 50%; font-size: 24px; line-height: 1; color: #475569; cursor: pointer; }
+.sheet-body { padding: 4px 16px 16px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; }
+.sheet-foot { display: flex; gap: 10px; padding: 10px 16px 14px; border-top: 1px solid #e2e8f0; flex: none; }
+.sheet-foot button { flex: 1; min-height: 44px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid #2451f6; background: #fff; color: #2451f6; }
+.sheet-foot button.is-primary { background: #2451f6; color: #fff; }
+.sheet-field { display: flex; flex-direction: column; gap: 6px; }
+.sheet-field > label, .sheet-field > .sheet-label { font-size: 12px; font-weight: 600; color: #082d7b; }
+.sheet select, .sheet input:not([type=checkbox]):not([type=radio]) { min-height: 44px; font: inherit; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 12px; background: #fff; color: #0f172a; width: 100%; }
+
+/* ---- the phone itself ---------------------------------------------------------------------------- */
+@media (max-width: 639.98px) {
+  /* no page-level sideways scroll: wrappers clip, tables and charts scroll in their own region */
+  html, body { overflow-x: clip; }
+  .emp, .m-work, .emp-main, .m-main { max-width: 100vw; min-width: 0; overflow-x: clip; }
+  .emp-work, .emp-main > * { min-width: 0; }
+
+  /* touch targets: 40 px, and 16 px text in inputs so iOS Safari does not zoom on focus */
+  .emp button, .emp select, .emp a.m-nav-item, .emp .emp-nav-item { min-height: 40px; }
+  .emp input:not([type=checkbox]):not([type=radio]), .emp select, .emp textarea { font-size: 16px; min-height: 40px; }
+  .emp .m-link, .emp .m-more { min-height: 40px; }
+
+  /* type minimums */
+  .emp { font-size: 14px; }
+  .emp .m-table, .emp .e-grid, .emp table { font-size: 12px; }
+  .emp .m-against, .emp .m-note, .emp .e-fb { font-size: 12px; }
+
+  /* top bar: one row of menu button, search icon, data dot, bell and avatar (design D5) */
+  .emp-top-in { margin-left: auto; }
+  .emp .emp-sync { width: 24px; height: 24px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; flex: none; }
+  .emp .emp-sync-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .emp-menu-btn, .emp-bell, .m-bell, .m-search-btn, .m-search-close, .m-user, .emp-user { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .emp-bell img { margin: 0 auto; }
+  .m-search-btn { border: 0; background: none; color: #2451f6; cursor: pointer; border-radius: 8px; }
+  .m-search { width: auto; flex: 1; }
+  .m-search.is-phone-open { position: absolute; z-index: 30; left: 8px; right: 8px; top: 8px; height: 50px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .15); }
+  .m-search.is-phone-open input { font-size: 16px; }
+  .m-search-close { border: 0; background: none; color: #475569; cursor: pointer; margin-right: -8px; }
+  .m-search-list { top: 54px; max-height: 60vh; }
+  .m-top-actions { margin-left: auto; gap: 4px; }
+  .m-user > svg { display: none; }
+  .m-quarter { height: 40px; }
+}
+
+.m-search-btn, .m-search-close { display: none; }
+@media (max-width: 639.98px) { .m-search-btn, .m-search-close { display: inline-flex; } }
+
+/* ---- cards instead of table rows (shell/CardList.jsx) -------------------------------------------- */
+.cl { display: flex; flex-direction: column; gap: 10px; padding: 0 0 8px; min-width: 0; }
+.cl-totals { background: #eff6ff; border: 1px solid #d4e9ff; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.cl-totals > b { font-size: 12px; font-weight: 600; color: #082d7b; text-transform: uppercase; letter-spacing: .04em; }
+.cl-totals dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.cl-totals dt { font-size: 12px; color: #475569; }
+.cl-totals dd { margin: 0; font-size: 16px; font-weight: 600; color: #082d7b; overflow-wrap: anywhere; }
+.cl-sort { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: #082d7b; }
+.cl-sort select { flex: 1; min-width: 0; min-height: 40px; font: inherit; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 0 10px; color: #0f172a; }
+.cl-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cl-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cl-title b { font-size: 14px; font-weight: 600; color: #082d7b; overflow-wrap: anywhere; }
+.cl-title span { font-size: 12px; color: #475569; overflow-wrap: anywhere; }
+.cl-keys, .cl-more { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.cl-more { border-top: 1px dashed #e2e8f0; padding-top: 10px; }
+.cl-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cl-field dt { font-size: 11px; font-weight: 600; color: #64748b; }
+.cl-field dd { margin: 0; font-size: 13px; color: #0f172a; overflow-wrap: anywhere; min-width: 0; }
+/* editable and wide fields take the whole card width, labelled, at touch size */
+.cl-field--plannedWeek, .cl-field--status, .cl-field--remarks, .cl-field--reason, .cl-field--description, .cl-field--customer { grid-column: 1 / -1; }
+.cl-field dd .e-cellwrap { width: 100%; }
+.cl-field dd .e-select { height: 44px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 12px; }
+.cl-field dd .e-select select { font-size: 16px; color: #0f172a; min-height: 44px; }
+.cl-field dd .e-select.is-locked { background: #f1f5f9; border-style: dashed; }
+.cl-field dd select.e-pill { width: 100%; height: 44px; font-size: 16px; border-radius: 8px; padding: 0 12px; text-align: left; text-align-last: left; }
+.cl-field dd .e-pill { width: auto; min-width: 70px; height: 30px; padding: 0 12px; font-size: 12px; }
+.cl-field dd .e-fb { font-size: 12px; line-height: 16px; min-height: 0; white-space: normal; }
+.cl-field dd .e-fb:empty { display: none; }
+.cl-lock { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #475569; }
+.cl-retry { margin-left: 8px; min-height: 32px; border: 1px solid #ef4444; color: #ef4444; background: #fff; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 600; padding: 0 10px; cursor: pointer; }
+.cl-toggle, .cl-more-btn { align-self: flex-start; min-height: 40px; padding: 0 14px; border: 1px solid #2451f6; color: #2451f6; background: #fff; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cl-more-btn { align-self: stretch; }
+.cl-empty { text-align: center; color: #475569; padding: 24px 8px; margin: 0; }
+.cl-end { height: 1px; }
+
+/* ---- filters button, chips (shell/PhoneFilters.jsx) ----------------------------------------------- */
+.pf { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pf-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #2451f6; border-radius: 10px; background: #fff; color: #2451f6; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.pf-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 6px 0 12px; border-radius: 16px; background: #e6f0ff; color: #082d7b; font-size: 12px; font-weight: 500; max-width: 100%; }
+.pf-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-chip button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: #082d7b; font-size: 16px; line-height: 1; cursor: pointer; }
+.pf-multi { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 4px; }
+.pf-multi label { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; font-size: 14px; border-radius: 6px; }
+.pf-multi input[type=checkbox] { width: 20px; height: 20px; min-height: 0; flex: none; }
+.pf-multi label:has(input:checked) { background: #eff6ff; font-weight: 600; }
+.sheet .e-filter, .sheet .e-ym { width: 100%; max-width: none; }
+.sheet .e-filter input, .sheet .e-ym-btn { min-height: 44px; font-size: 16px; }
+.sheet .e-filter--select select { min-height: 44px; font-size: 16px; }
+
+/* ---- calendar pickers as bottom sheets (EmpGrid FilterPopover on a phone) ------------------------- */
+.sheet .e-ym-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 16px; color: #0f172a; cursor: pointer; }
+.sheet .e-ym-btn img { width: 18px; height: 18px; }
+.sheet .e-ym .e-filter-ph { position: static; font-size: 16px; color: #64748b; }
+.sheet .e-filter { height: auto; border: 0; background: none; padding: 0; }
+.sheet--picker .sheet-body { gap: 12px; }
+.sheet--picker .e-ym-year { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; color: #082d7b; }
+.sheet--picker .e-ym-year select { width: auto; min-width: 110px; }
+.sheet--picker .e-ym-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sheet--picker .e-ym-grid button, .sheet--picker .e-ym-clear { min-height: 44px; font-size: 14px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; color: #082d7b; padding: 0; text-align: center; cursor: pointer; font-family: inherit; font-weight: 500; }
+.sheet--picker .e-ym-grid .e-ym-all { grid-column: 1 / -1; }
+.sheet--picker .e-ym-grid button.is-on, .sheet--picker .e-ym-grid button.is-on:hover { background: #2451f6; border-color: #2451f6; color: #fff; }
+.sheet--picker .e-pw-weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+.sheet--picker .e-pw-title { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; }
+.sheet--picker .e-pw-weeks button { min-height: 48px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: 4px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #082d7b; font-family: inherit; font-size: 14px; cursor: pointer; }
+.sheet--picker .e-pw-weeks button span { font-size: 11px; color: #64748b; }
+.sheet--picker .e-pw-weeks button.is-on { background: #2451f6; border-color: #2451f6; color: #fff; }
+.sheet--picker .e-pw-weeks button.is-on span { color: #e0ecff; }
+.sheet--picker .e-pw-foot { display: flex; justify-content: space-between; gap: 10px; }
+.sheet--picker .e-pw-none, .sheet--picker .e-ym-clear { min-height: 44px; padding: 0 16px; font-size: 14px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; font-family: inherit; cursor: pointer; color: #475569; }
+.sheet--picker .e-pw-none.is-on { background: #2451f6; color: #fff; border-color: #2451f6; }
+
+@media (max-width: 639.98px) {
+  /* the Employee table cards use the page scroll; the card around them has no fixed height */
+  .e-sheet, .e-sheet--fill { overflow: visible; height: auto; }
+  .e-sheet-bar { height: auto; min-height: 59px; flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; }
+  .e-sheet--delay .e-sheet-bar { height: auto; padding: 10px 12px; }
+  .e-sheet-title { gap: 10px; min-width: 0; }
+  .e-export { min-height: 40px; }
+  .e-sheet > .pf, .e-sheet > .cl { padding: 0 12px 12px; }
+  .e-sheet > .cl { padding-top: 2px; }
+}
+
+/* ---- summary tables: first column stays, a hint says there is more (shell/ScrollTable.jsx) --------- */
+.st { position: relative; min-width: 0; }
+.st-hint { display: none; margin: 4px 2px 0; font-size: 11px; color: #64748b; text-align: right; }
+@media (max-width: 639.98px) {
+  .st-hint { display: block; }
+  .st-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .st-box table th:first-child, .st-box table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #e2e8f0; }
+  .st-box thead th:first-child { background: #f8fafc; z-index: 2; }
+  .st-box tfoot th:first-child, .st-box tfoot td:first-child { background: #f8fafc; }
+  .st-box table th:first-child { max-width: 140px; white-space: normal; }
+}
+.m-card-edit { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid #2451f6; border-radius: 8px; background: #fff; }
+.cl-field--edit { grid-column: 1 / -1; }
+.cl-field--edit dt { display: none; }
+.cl-field--departments { grid-column: 1 / -1; }
+
+@media (max-width: 639.98px) {
+  /* Employee Settings: rows grow with their text; the switch keeps its look but gets a 40 px touch area */
+  .e-pref { height: auto; min-height: 51px; padding: 6px 0; }
+  .e-pcopy, .e-ocopy { min-width: 0; }
+  .e-option { height: auto; min-height: 79px; padding: 10px 12px; flex-wrap: wrap; }
+  .e-switch { position: relative; min-height: 26px; }
+  .e-switch::before { content: ""; position: absolute; inset: -8px -4px; }
+
+  /* charts: legends wrap below the chart, text stays at 10 px or more */
+  .m-donut, .e-overview-body { flex-wrap: wrap; justify-content: center; }
+  .m-donut-legend, .e-legend-list { flex: 1 1 100%; min-width: 0; }
+  .m-legend, .e-legend { flex-wrap: wrap; margin-left: 0; }
+  .m-axis, .e-axis { font-size: 10px; }
+  .m-tooltip, .e-bars-tip { font-size: 11px; }
+}
+
+/* ---- Phones: tables stay tables (client, 28 Nov 2026) ---------------------------------------------------------
+   Each table scrolls inside its own box, left/right and up/down; the heading row and the first column (SO Number /
+   name) stay in place, and the totals row stays at the bottom. The page itself never scrolls sideways. */
+@media (max-width: 639.98px) {
+  .emp .e-grid-scroll, .emp .m-scroll, .emp .m-table-wrap, .emp .st-box {
+    max-height: 65vh; max-height: 65dvh; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .emp .e-sheet--fill .e-grid-scroll { flex: none; }
+  /* compact cells so more of the table fits */
+  .emp .e-grid th, .emp .e-grid td, .emp .m-table th, .emp .m-table td { font-size: 11.5px; }
+  .emp .m-table th, .emp .m-table td { padding: 8px 10px; }
+  .emp .e-grid-heads th { height: auto; padding: 8px 8px; font-size: 11px; }
+  /* pinned first column */
+  .emp .e-grid tr > :first-child, .emp .m-table tr > :first-child {
+    position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #e2e8f0;
+  }
+  .emp .e-grid thead tr > :first-child, .emp .m-table thead tr > :first-child { z-index: 3; background: #eff6ff; }
+  .emp .m-table thead tr > :first-child { background: #f8fafc; }
+  .emp .e-grid tfoot tr > :first-child, .emp .m-table tfoot tr > :first-child { z-index: 3; background: #e6f0ff; }
+  .emp .m-table tfoot tr > :first-child { background: #f8fafc; }
+  .emp tr.is-done > :first-child { background: #f0fdf4; }
+  .emp .m-table tfoot th, .emp .m-table tfoot td { position: sticky; bottom: 0; background: #f8fafc; }
+}
+/* controls inside tables stay compact on phones (the page-wide 16 px / 40 px rule is for forms and sheets);
+   iOS input zoom is prevented by the viewport's maximum-scale instead, pinch zoom still works */
+@media (max-width: 639.98px) {
+  .emp .e-grid select, .emp .e-grid input:not([type=checkbox]):not([type=radio]), .emp .e-grid button,
+  .emp .m-table select, .emp .m-table input:not([type=checkbox]):not([type=radio]), .emp .m-table button {
+    font-size: 12px; min-height: 30px;
+  }
+  .emp .e-grid select.e-pill, .emp .e-grid .e-pill { font-size: 10px; min-height: 26px; height: 26px; }
+  .emp .e-grid .e-filter { height: 32px; }
+  .emp .e-grid .e-filter input, .emp .e-grid .e-filter select { font-size: 12px; min-height: 0; }
+}

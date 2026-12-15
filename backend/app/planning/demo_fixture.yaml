@@ -1,0 +1,87 @@
+# Rows read off the five client designs, plus the customer master. The simulated generator adds everything else.
+# Values are in rupees. "week" is the planned fiscal week (FY 26-27). Dates are ISO.
+#
+# Known, recorded differences from the PNGs (the designs contradict each other, see design.md D11):
+#  - The Sales Plan design lists weeks W27-W30 under "Oct 26". With the planned month = month of the week's
+#    START date, W27 (starts 30 Sep) is September, so those three lines use W28 and the first line W28 instead of W24.
+#  - Delay register "PLANNED" dates are not week ends in the designs; here each row is planned in the week that
+#    contains the design date, so "late by" is computed (it can differ by a week from the PNG).
+
+customers:
+  # MMP (the designs call it "Mining" / "MPP")
+  - {id: C-1001, name: MPP Industries, division: MMP}
+  - {id: C-1002, name: Tata Steel Limited, division: MMP}
+  - {id: C-1003, name: JSW Steel, division: MMP}
+  - {id: C-1004, name: NMDC Limited, division: MMP}
+  - {id: C-1005, name: Vedanta, division: MMP}
+  - {id: C-1006, name: Sterling & Wilson, division: MMP}
+  - {id: C-1007, name: Customer E, division: MMP}
+  - {id: C-1008, name: Mitsubishi, division: MMP}
+  # Gears
+  - {id: C-2001, name: Siemens Energy, division: GEARS}
+  - {id: C-2002, name: Siemens, division: GEARS}
+  - {id: C-2003, name: GE Power, division: GEARS}
+  - {id: C-2004, name: Doosan, division: GEARS}
+  - {id: C-2005, name: Alstom, division: GEARS}
+  - {id: C-2006, name: Toshiba, division: GEARS}
+  # Customers the designs list under "ISS" and "FAB": only MMP and Gears are departments, so they belong to those.
+  - {id: C-3001, name: ISS Global Ltd, division: GEARS}
+  - {id: C-3002, name: TMEIC India, division: GEARS}
+  - {id: C-3003, name: Customer F, division: GEARS}
+  - {id: C-3004, name: Toshiba JSW, division: GEARS}
+  - {id: C-4001, name: FAB Eng. Works, division: MMP}
+  - {id: C-4002, name: L&T Ltd (Power), division: MMP}
+  - {id: C-4003, name: L&T Power, division: MMP}
+  - {id: C-4004, name: Customer D, division: MMP}
+  - {id: C-4005, name: Customer G, division: MMP}
+  - {id: C-4006, name: BHEL, division: MMP}
+
+# Sales Plan page, Oct 26 (8 lines, 1.50 Cr in total)
+sales_plan:
+  - {so: "45000982", item: "010", sl: 1, customer: MPP Industries, design: DSN-2490-A, repeat: R, product: Insulated Panel V2, qty: 1200, unit: Sq Ft, week: 28, status: in-production, value: 2250000, remarks: Critical batch}
+  - {so: "45001004", item: "020", sl: 1, customer: ISS Global Ltd, design: DSN-3112-X, repeat: N, product: Structural Beam S1, qty: 450, unit: Meters, week: 28, status: design, value: 1820000, remarks: ""}
+  - {so: "45001015", item: "010", sl: 1, customer: FAB Eng. Works, design: DSN-4550-B, repeat: R, product: Standard Joint P4, qty: 3000, unit: Units, week: 28, status: mkt-approval, value: 1200000, remarks: Pending client}
+  - {so: "45001022", item: "040", sl: 1, customer: MPP Industries, design: DSN-2490-C, repeat: N, product: Insulated Panel V3, qty: 850, unit: Sq Ft, week: 28, status: qa-review, value: 1580000, remarks: ""}
+  - {so: "45001030", item: "010", sl: 1, customer: ISS Global Ltd, design: DSN-3112-Y, repeat: N, product: Heavy Bracket Z2, qty: 150, unit: Units, week: 29, status: design, value: 3450000, remarks: ""}
+  - {so: "45001042", item: "020", sl: 1, customer: FAB Eng. Works, design: DSN-4550-C, repeat: N, product: Joint Connector T1, qty: 5200, unit: Units, week: 30, status: in-production, value: 950000, remarks: Rush order}
+  - {so: "45001055", item: "010", sl: 1, customer: ISS Global Ltd, design: DSN-3115-A, repeat: R, product: Anchor Rod S1, qty: 1000, unit: Kgs, week: 28, status: mkt-approval, value: 2100000, remarks: ""}
+  - {so: "45001060", item: "010", sl: 1, customer: MPP Industries, design: DSN-2495-E, repeat: N, product: Insulated Cap M1, qty: 350, unit: Sq Ft, week: 28, status: qa-review, value: 1650000, remarks: ""}
+
+# Sales Overview "Current deadlines" (2.40 Cr in total)
+deadlines:
+  - {so: SO-48292, item: "1", customer: Tata Steel Limited, week: 26, status: in-production, value: 4500000, product: Mill Liner Set, qty: 90, unit: Sets}
+  - {so: SO-48310, item: "4", customer: JSW Steel, week: 26, status: hold, value: 8200000, product: Crusher Gear Assembly, qty: 12, unit: Units}
+  - {so: SO-48522, item: "2", customer: NMDC Limited, week: 27, status: planned, value: 3800000, product: Conveyor Idler Frame, qty: 400, unit: Units}
+  - {so: SO-48601, item: "1", customer: Vedanta, week: 27, status: planned, value: 7500000, product: Chute Liner Plate, qty: 220, unit: Units}
+
+# Delays Management register (16 rows). dispatched: null = Open. comm: week the customer was informed.
+delay_register:
+  - {so: SO-4812, item: "10", customer: Siemens Energy, design: D-882-X9, planned: "2026-09-04", dispatched: null, reason: design-hold, status: in-production, comm: 25, remarks: Customer changed specs, value: 1840000}
+  - {so: SO-4812, item: "20", customer: Siemens Energy, design: D-882-X9, planned: "2026-09-04", dispatched: "2026-09-24", reason: raw-material, comm: 26, remarks: Steel delivery lag, value: 960000}
+  - {so: SO-4905, item: "01", customer: GE Power, design: G-720-Y2, planned: "2026-08-28", dispatched: null, reason: qa-rejection, status: qa-review, comm: 24, remarks: Weld seam rework req, value: 2210000}
+  - {so: SO-5011, item: "10", customer: Mitsubishi, design: M-901-A1, planned: "2026-09-10", dispatched: "2026-09-18", reason: mitigation, comm: 25, remarks: Customer inspection wait, value: 780000}
+  - {so: SO-5122, item: "05", customer: Toshiba JSW, design: T-440-Z, planned: "2026-09-15", dispatched: null, reason: design-hold, status: in-production, comm: 26, remarks: Drilling offset error, value: 1320000}
+  - {so: SO-4812, item: "40", customer: Siemens Energy, design: D-882-X9, planned: "2026-09-04", dispatched: "2026-09-12", reason: raw-material, comm: null, remarks: Fasteners delayed, value: 540000}
+  - {so: SO-4902, item: "10", customer: BHEL, design: B-112-L, planned: "2026-08-20", dispatched: "2026-09-15", reason: qa-rejection, comm: 23, remarks: Painting defect rework, value: 1675000}
+  - {so: SO-5201, item: "01", customer: Doosan, design: DN-551-K, planned: "2026-09-12", dispatched: null, reason: mitigation, status: ready, comm: null, remarks: Truck unavailability, value: 905000}
+  - {so: SO-5300, item: "12", customer: GE Power, design: G-110-A, planned: "2026-09-05", dispatched: "2026-09-10", reason: qa-rejection, comm: null, remarks: "", value: 620000}
+  - {so: SO-5411, item: "02", customer: Siemens, design: D-330-F, planned: "2026-08-18", dispatched: "2026-09-05", reason: design-hold, comm: null, remarks: "", value: 1430000}
+  - {so: SO-5510, item: "01", customer: L&T Power, design: LT-771-H, planned: "2026-08-22", dispatched: "2026-09-12", reason: raw-material, comm: null, remarks: "", value: 1105000}
+  - {so: SO-5602, item: "09", customer: Mitsubishi, design: M-002-K, planned: "2026-09-01", dispatched: "2026-09-08", reason: mitigation, comm: null, remarks: "", value: 480000}
+  - {so: SO-5701, item: "01", customer: Toshiba, design: T-991-P, planned: "2026-09-10", dispatched: "2026-09-20", reason: qa-rejection, comm: null, remarks: "", value: 735000}
+  - {so: SO-5820, item: "11", customer: Alstom, design: AL-101-X, planned: "2026-09-14", dispatched: "2026-09-25", reason: design-hold, comm: null, remarks: "", value: 1250000}
+  - {so: SO-5900, item: "01", customer: GE Power, design: G-220-B, planned: "2026-09-01", dispatched: "2026-09-22", reason: raw-material, comm: null, remarks: "", value: 890000}
+  - {so: SO-6011, item: "04", customer: BHEL, design: B-441-S, planned: "2026-09-12", dispatched: "2026-09-26", reason: mitigation, comm: null, remarks: "", value: 560000}
+
+# Delays by customer: "Oldest open delays" of L&T Ltd (Power). reason/status as in the design.
+oldest_open:
+  customer: L&T Ltd (Power)
+  rows:
+    - {so: SO-2023-994, item: "10", week: 2, reason: design-change, status: hold, value: 1840000}
+    - {so: SO-2023-112, item: "02", week: 12, reason: material-stock, status: in-production, value: 1210000}
+    - {so: SO-2023-445, item: "01", week: 18, reason: drawing-approval, status: mkt-approval, value: 2400000}
+    - {so: SO-2023-562, item: "15", week: 22, reason: qa-clearing, status: qa-review, value: 890000}
+    - {so: SO-2023-871, item: "01", week: 25, reason: vehicle, status: ready, value: 3250000}
+    - {so: SO-2023-912, item: "04", week: 25, reason: documentation, status: ready, value: 620000}
+    - {so: SO-2023-002, item: "09", week: 26, reason: null, status: ready, value: 2210000}
+    - {so: SO-2023-014, item: "01", week: 26, reason: null, status: ready, value: 1580000}

@@ -1,0 +1,10 @@
+[Unit]
+Description=VULCAN: request the nightly SAP refresh (Pub/Sub -> refresh agent)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=vulcan
+Group=vulcan
+ExecStart=/opt/vulcan/bin/request-refresh
